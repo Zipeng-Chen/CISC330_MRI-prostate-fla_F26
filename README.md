@@ -37,3 +37,49 @@ F_{\mathrm{robot}\leftarrow\mathrm{MRI}}\,\mathbf{p}_{\mathrm{MRI}}.
 $$
 
 In the **ideal aligned home case**, the MRI and robot frames coincide. The transform is the identity $I_4$, and the MRI marker coordinates match the table above.
+
+
+
+
+
+
+## References
+
+- *MRI-guided Robotic Focal Laser Ablation of Prostate Cancer*,
+  CISC/CMPE 330 Assignment 3 (2026): robot geometry, registration marker
+  coordinates, workspace requirements, forward and inverse kinematics,
+  needle calibration, MRI marker localization, targeting error simulation,
+  experimental targeting workflow, and the grading rubric.
+
+- Gabor Fichtinger, *Calibration* (2026): mathematical principles of
+  surgical tool calibration, least-squares estimation, and geometric
+  calibration of interventional instruments.
+
+- *MathPrimer-Part3*: homogeneous coordinate transformations, rotation
+  matrices, rigid-body registration, and the distinction between marker
+  localization error and target registration error.
+
+- Wolfram MathWorld, *Kabsch Algorithm*: rigid-body registration using
+  corresponding 3D marker positions, rotation estimation, and
+  least-squares alignment.
+  https://mathworld.wolfram.com/KabschAlgorithm.html
+
+- NumPy Documentation, *numpy.linalg.svd*: singular value decomposition
+  for rigid-body registration and rotation estimation.
+  https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html
+
+- NumPy Documentation, *numpy.random.Generator.normal*: Gaussian noise
+  generation for Monte Carlo simulation of MRI marker localization
+  uncertainty.
+  https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html
+
+- NumPy Documentation, *numpy.percentile*: empirical percentile
+  calculation for evaluating targeting error distributions and
+  determining acceptable marker localization uncertainty.
+  https://numpy.org/doc/stable/reference/generated/numpy.percentile.html
+
+- Matplotlib Documentation, *The mplot3d Toolkit*: three-dimensional
+  visualization of the prostate workspace, registration markers,
+  robot configurations, lesion targets, and needle trajectories.
+  https://matplotlib.org/stable/api/toolkits/mplot3d.html
+
