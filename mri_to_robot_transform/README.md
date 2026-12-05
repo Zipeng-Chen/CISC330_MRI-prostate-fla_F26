@@ -1,4 +1,4 @@
-# MRI-to-robot transform (13 points)
+# MRI-to-robot transform 
 
 The scanner measures three corresponding marker centres. In the moving end-effector frame $E$, their known positions in mm are $M_1=(0,-60,-100)$, $M_2=(0,0,-100)$, and $M_3=(0,-10,-20)$. The origin is the intersection of the shaft centreline and nominal needle line. The frame is right-handed with $+z$ along the shaft. The shared home-position sketch in the repository README defines the other axes and joint signs. In ideal aligned home, the scanner frame, fixed robot home frame $H$, and $E$ coincide. After shaft motion, $E$ moves relative to $H$.
 
