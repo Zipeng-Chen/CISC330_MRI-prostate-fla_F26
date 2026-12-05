@@ -20,7 +20,7 @@ from workspace.workspace import (
 class TestWorkspace(unittest.TestCase):
 
     def test_analytical_joint_limits(self):
-        """Verify the analytical results from the README."""
+        """Verifies analytical results."""
         expected = np.array([
             [-5.0 - 30.0 * np.sqrt(2.0),
              -5.0 + 30.0 * np.sqrt(2.0)],
@@ -37,7 +37,7 @@ class TestWorkspace(unittest.TestCase):
         )
 
     def test_prostate_center(self):
-        """Verify that the prostate center is reachable."""
+        """Verifies prostate center is reachable."""
         self.assertTrue(is_inside_prostate(PROSTATE_CENTER))
 
         settings = inverse(PROSTATE_CENTER)
@@ -52,7 +52,7 @@ class TestWorkspace(unittest.TestCase):
         )
 
     def test_translation_extrema(self):
-        """Verify minimum and maximum translation."""
+        """Verifies minimum and maximum translation."""
         offset = PROSTATE_RADIUS / np.sqrt(2.0)
 
         min_target = PROSTATE_CENTER + np.array([
@@ -77,7 +77,7 @@ class TestWorkspace(unittest.TestCase):
         )
 
     def test_rotation_extrema(self):
-        """Verify the tangent points for axial rotation."""
+        """Verifies tangent points for axial rotation."""
         radius = PROSTATE_RADIUS
         distance = RADIAL_DISTANCE
 
@@ -102,7 +102,7 @@ class TestWorkspace(unittest.TestCase):
             )
 
     def test_insertion_extrema(self):
-        """Verify minimum and maximum needle insertion."""
+        """Verifies minimum and maximum needle insertion."""
         min_target = PROSTATE_CENTER + np.array([
             0.0, PROSTATE_RADIUS, 0.0
         ])
@@ -125,7 +125,7 @@ class TestWorkspace(unittest.TestCase):
         )
 
     def test_outside_prostate(self):
-        """Verify that an external target is rejected."""
+        """Verifies that external target is rejected."""
         target = PROSTATE_CENTER + np.array([
             PROSTATE_RADIUS + 1.0, 0.0, 0.0
         ])
@@ -133,7 +133,7 @@ class TestWorkspace(unittest.TestCase):
         self.assertFalse(is_inside_prostate(target))
 
     def test_outside_joint_limits(self):
-        """Verify that settings outside each joint limit fail."""
+        """Verifies that settings outside each joint limit fail."""
         limits = joint_limits()
         center_settings = np.array(inverse(PROSTATE_CENTER))
 
@@ -145,7 +145,7 @@ class TestWorkspace(unittest.TestCase):
                 self.assertFalse(within_joint_limits(settings))
 
     def test_random_workspace_coverage(self):
-        """Validate coverage of 10,000 sampled prostate targets."""
+        """Validates coverage of 10,000 sampled prostate targets."""
         targets = sample_prostate(n=10000, seed=42)
         results = validate_workspace(targets)
 
