@@ -1,7 +1,5 @@
 # Q3. Forward kinematics
 
-*Reconstructed project Q&A based on the implementation and its ground-truth cases.*
-
 ## Step 1 — What do the three joint settings measure?
 
 **Student:** If I enter an insertion of 50 mm at zero shaft rotation, should the tip move 50 mm down and 50 mm forward?

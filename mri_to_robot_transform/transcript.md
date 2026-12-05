@@ -1,6 +1,5 @@
 # Q1. MRI-to-robot transform
 
-*Reconstructed project Q&A based on the implementation and its ground-truth cases.*
 
 ## Step 1 — Which way does the transform go?
 

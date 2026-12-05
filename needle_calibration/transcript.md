@@ -1,6 +1,5 @@
 # Q5. Needle calibration: angle and lateral deflection
 
-*Reconstructed project Q&A based on the simulation, estimator, and validation cases.*
 
 ## Step 1 — How can we tell needle bending from shaft motion?
 

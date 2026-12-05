@@ -1,7 +1,5 @@
 # Q3. Inverse kinematics
 
-*Reconstructed project Q&A based on the implementation and its ground-truth cases.*
-
 ## Step 1 — What can we recover from the target's x and y coordinates?
 
 **Student:** The target is (x, y, z) in the fixed home frame. Which joint can I solve for first?
