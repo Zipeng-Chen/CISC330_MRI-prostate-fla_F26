@@ -53,10 +53,8 @@ def marker_geometry():
 
 
 def error_amplification(targets):
-    """Estimate the small-noise RMS TRE amplification.
-
-    RMS TRE is approximately sigma multiplied by the
-    amplification factor at the target position.
+    """Estimates small-noise RMS TRE amplification.
+       RMS TRE is approximately sigma multiplied by amplification factor at target position.
     """
 
     targets = np.asarray(targets, dtype=float)
@@ -98,7 +96,7 @@ def error_amplification(targets):
 # 2. Prostate workspace sampling
 
 def sample_workspace(step_mm=DEFAULT_GRID_SPACING_MM):
-    """Generate Cartesian grid points inside the prostate."""
+    """Generates Cartesian grid points inside prostate."""
 
     if not np.isfinite(step_mm) or step_mm <= 0:
         raise ValueError("Grid spacing must be positive")
@@ -131,7 +129,7 @@ def sample_workspace(step_mm=DEFAULT_GRID_SPACING_MM):
 
 
 def is_inside_workspace(target, tolerance=1e-9):
-    """Check whether a target lies inside the prostate."""
+    """Checks whether target lies inside prostate."""
 
     target = np.asarray(target, dtype=float)
 
@@ -158,10 +156,9 @@ def refine_target(
     initial_step_mm=1.0,
     tolerance_mm=0.001
 ):
-    """Refine a workspace extremum using local grid search.
-
-    Candidate positions outside the sphere are projected
-    onto the prostate boundary.
+    """Refines workspace extremum using local grid search.
+       Candidate positions outside sphere are projected
+       onto prostate boundary.
     """
 
     if (
@@ -254,7 +251,7 @@ def find_best_worst_targets(
     step_mm=DEFAULT_GRID_SPACING_MM,
     refine=True
 ):
-    """Find approximate minimum and maximum RMS TRE targets."""
+    """Finds approximate minimum and maximum RMS TRE targets."""
 
     targets = sample_workspace(step_mm)
 
@@ -334,16 +331,12 @@ def simulate_tre(
     standard_noise=None
 ):
     """Propagate Gaussian marker noise through rigid registration.
-
-    The true MRI and robot home frames are assumed coincident.
-
-    Each trial estimates an MRI-to-robot transformation
-    using the noisy marker coordinates.
-
-    TRE is the Euclidean distance between the transformed
-    target and its true robot-frame position.
-
-    Returns an array of shape (trials, number_of_targets).
+       The true MRI and robot home frames assumed coincident.
+       Each trial estimates MRI-to-robot transformation
+       using noisy marker coordinates.
+       TRE is the Euclidean distance between the transformed
+       target, its true robot-frame position.
+       Returns array of shape (trials, number_of_targets).
     """
 
     if not np.isfinite(sigma_mm) or sigma_mm < 0:
@@ -422,7 +415,7 @@ def simulate_tre(
 # 6. Statistical TRE evaluation
 
 def tre_statistics(errors):
-    """Calculate TRE statistics for each target."""
+    """Calculates TRE statistics for each target."""
 
     errors = np.asarray(errors, dtype=float)
 
@@ -471,7 +464,7 @@ def evaluate_sigma(
     seed=DEFAULT_SEED,
     standard_noise=None
 ):
-    """Evaluate TRE statistics at a specified noise level."""
+    """Evaluates TRE statistics at a specified noise level."""
 
     errors = simulate_tre(
         targets,
@@ -504,10 +497,9 @@ def sigma_sweep(
     trials=DEFAULT_TRIALS,
     seed=DEFAULT_SEED
 ):
-    """Progressively increase sigma and evaluate both targets.
-
-    The same standard Gaussian samples are reused at each
-    noise level to reduce Monte Carlo comparison variability.
+    """Progressively increases sigma and evaluate both targets.
+       Same standard Gaussian samples are reused at each
+       noise level to reduce Monte Carlo comparison variability.
     """
 
     if not np.isfinite(max_sigma_mm) or max_sigma_mm <= 0:
@@ -560,10 +552,8 @@ def find_maximum_sigma(
     sweep_results,
     target_index
 ):
-    """Find the last passing sigma before the first failure.
-
-    Acceptance criterion:
-    95th-percentile TRE <= maximum allowable TRE.
+    """Find last passing sigma before the first failure.
+       Acceptance criterion: 95th-percentile TRE <= maximum allowable TRE.
     """
 
     if target_index not in (0, 1):
@@ -606,7 +596,7 @@ def refine_maximum_sigma(
     trials=DEFAULT_TRIALS,
     seed=DEFAULT_SEED
 ):
-    """Refine the maximum tolerable sigma near the crossing."""
+    """Refines maximum tolerable sigma near crossing."""
 
     if not np.isfinite(step_mm) or step_mm <= 0:
         raise ValueError("Refinement step must be positive")
