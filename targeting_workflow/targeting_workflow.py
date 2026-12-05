@@ -39,7 +39,7 @@ NUMERICAL_TOLERANCE = 1e-9
 # 2. Target validation
 
 def validate_target(target):
-    """Validate a target in the fixed MRI and robot home frame."""
+    """Validates target in fixed MRI and robot home frame."""
 
     target = np.asarray(target, dtype=float)
 
@@ -58,7 +58,7 @@ def validate_target(target):
 # 3. Predicted post-motion marker positions
 
 def predict_marker_positions(translation_mm, rotation_deg):
-    """Predict M1-M3 positions in the fixed MRI frame."""
+    """Predicts M1-M3 positions in fixed MRI frame."""
 
     pose = shaft_pose(
         translation_mm,
@@ -71,7 +71,7 @@ def predict_marker_positions(translation_mm, rotation_deg):
 # 4. Marker geometry validation
 
 def marker_distances(markers):
-    """Calculate the three pairwise marker distances."""
+    """Calculates three pairwise marker distances."""
 
     markers = np.asarray(markers, dtype=float)
 
@@ -89,7 +89,7 @@ def marker_distances(markers):
 
 
 def marker_geometry_error(markers):
-    """Calculate the maximum change in pairwise marker distance."""
+    """Calculates maximum change in pairwise marker distance."""
 
     reference_distances = marker_distances(MARKERS)
 
@@ -105,7 +105,7 @@ def marker_geometry_error(markers):
 # 5. MRI-to-current-robot registration
 
 def recover_registration(markers_mri):
-    """Recover the MRI-to-current-robot rigid transformation."""
+    """Recovers MRI-to-current-robot rigid transformation."""
 
     return mri_to_robot(markers_mri)
 
@@ -115,7 +115,7 @@ def registration_error(
     rotation_deg,
     markers_mri,
 ):
-    """Compare recovered registration with the expected transform."""
+    """Compares recovered registration with expected transform."""
 
     expected_transform = np.linalg.inv(
         shaft_pose(
@@ -143,7 +143,7 @@ def needle_trajectory(
     insertion_mm,
     num_points=100,
 ):
-    """Generate points along the ideal straight needle trajectory."""
+    """Generates points along ideal straight needle trajectory."""
 
     if not np.isfinite(insertion_mm) or insertion_mm < 0:
         raise ValueError(
@@ -181,7 +181,7 @@ def needle_trajectory(
 # 7. Home configuration
 
 def home_configuration():
-    """Construct the initial robot configuration."""
+    """Constructs initial robot configuration."""
 
     translation_mm, rotation_deg, insertion_mm = HOME_SETTINGS
 
@@ -234,7 +234,7 @@ def home_configuration():
 # 8. Target-specific configuration
 
 def calculate_target_configuration(name, target):
-    """Calculate the ideal robot configuration for a lesion target."""
+    """Calculates ideal robot configuration for a lesion target."""
 
     target = validate_target(target)
 
@@ -325,10 +325,10 @@ def calculate_target_configuration(name, target):
     }
 
 
-# 9. Complete targeting workflow
+# 9. Completes targeting workflow
 
 def calculate_all_configurations():
-    """Calculate the home and three lesion configurations."""
+    """Calculates home and three lesion configurations."""
 
     configurations = {
         "Home": home_configuration(),
@@ -349,7 +349,7 @@ def validate_configuration(
     configuration,
     tolerance=NUMERICAL_TOLERANCE,
 ):
-    """Validate registration, marker geometry and target alignment."""
+    """Validates registration, marker geometry, target alignment."""
 
     if not np.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("Tolerance must be finite and positive")
@@ -425,7 +425,7 @@ def validate_workflow(
     configurations=None,
     tolerance=NUMERICAL_TOLERANCE,
 ):
-    """Validate the complete home and lesion targeting workflow."""
+    """Validates complete home, lesion targeting workflow."""
 
     if configurations is None:
         configurations = calculate_all_configurations()
