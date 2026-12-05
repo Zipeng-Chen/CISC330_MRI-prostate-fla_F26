@@ -258,7 +258,7 @@ def localize_markers(csv_path):
 
 
 def orientation_error(markers, approximate_rotation):
-    """Calculate consistency with approximate robot orientation.
+    """Calculates consistency with approximate robot orientation.
        Relative marker displacement vectors are used so calculation 
        is independent of robot translation.
     """
