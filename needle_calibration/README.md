@@ -1,4 +1,4 @@
-# Needle calibration (19 points)
+# Needle calibration 
 
 **Acquisition.** Start with the robot retracted in the ideal aligned MRI home frame. Perform three sweeps at shaft settings $(t,\theta)=(0,0^\circ),(5,15^\circ),(10,30^\circ)$. Retract and reset the needle spin phase before each new sweep. For each sweep advance $d=0,1.25,\ldots,50$ mm, recording encoder depth and all four MRI marker positions at every setting. This gives 41 depths per pose and 123 observations. The needle spins one turn per 5 mm of insertion. The 1.25 mm step samples all four quarter-turn phases. Sampling only at multiples of 5 mm would repeatedly observe bending in the same direction.
 
