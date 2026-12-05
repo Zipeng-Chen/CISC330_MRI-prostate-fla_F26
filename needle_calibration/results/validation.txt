@@ -1,0 +1,4 @@
+Calibration: 123 MRI observations
+Central angle: 45.00000000 deg (truth 45 deg)
+Quadratic coefficient: 0.001000000 /mm (truth 0.001 /mm)
+Max deflection error: 7.683e-14 mm
