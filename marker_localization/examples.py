@@ -12,7 +12,7 @@ from marker_localization.marker_localization import (
 )
 
 def rotation_x(angle_deg):
-    """Return a right-handed rotation about the X-axis."""
+    """Returns right-handed rotation of X-axis."""
 
     angle = np.deg2rad(angle_deg)
     c, s = np.cos(angle), np.sin(angle)
@@ -25,7 +25,7 @@ def rotation_x(angle_deg):
 
 
 def rotation_y(angle_deg):
-    """Return a right-handed rotation about the Y-axis."""
+    """Returns right-handed rotation of Y-axis."""
 
     angle = np.deg2rad(angle_deg)
     c, s = np.cos(angle), np.sin(angle)
@@ -38,7 +38,7 @@ def rotation_y(angle_deg):
 
 
 def rotation_z(angle_deg):
-    """Return a right-handed rotation about the Z-axis."""
+    """Returns right-handed rotation of Z-axis."""
 
     angle = np.deg2rad(angle_deg)
     c, s = np.cos(angle), np.sin(angle)
@@ -51,7 +51,7 @@ def rotation_z(angle_deg):
 
 
 def predicted_marker_positions():
-    """Precompute ground-truth marker positions for validation."""
+    """Precomputes ground-truth marker positions for validation."""
 
     rotations = {
         "Case-1-ideal_home.csv": np.eye(3),
@@ -72,7 +72,7 @@ def predicted_marker_positions():
     }
 
 def approximate_orientations():
-    """Provide approximate robot orientation priors for testing."""
+    """Provides approximate robot orientation priors for testing."""
 
     return {
         "Case-1-ideal_home.csv":
@@ -96,7 +96,7 @@ def plot_projection_signals(
     expected,
     output_path
 ):
-    """Plot MRI signals, detected peaks and predicted positions."""
+    """Plots MRI signals, detected peaks and predicted positions."""
 
     positions, signals = load_mri_data(csv_path)
 
