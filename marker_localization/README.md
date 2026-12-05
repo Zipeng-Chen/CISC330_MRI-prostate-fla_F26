@@ -1078,34 +1078,20 @@ in [validation.txt](results/validation.txt).
 
 A marker localization method was implemented using
 MRI frequency-encoded signals acquired independently
-along three orthogonal axes.
-
-The method combines weighted signal smoothing,
+along three orthogonal axes. The method combines weighted signal smoothing,
 adaptive peak detection, quadratic peak interpolation,
 rigid geometry matching, and orientation-assisted
-marker association.
-
-Overlapping projections are handled by allowing
+marker association. Overlapping projections are handled by allowing
 multiple markers to share detected projection
-coordinates.
-
-Geometric ambiguity is addressed by comparing
+coordinates. Geometric ambiguity is addressed by comparing
 candidate marker configurations with an approximate
-robot orientation.
-
-All four supplied ground-truth configurations were
+robot orientation. All four supplied ground-truth configurations were
 evaluated using numerical marker comparisons and
-MRI projection figures.
-
-The mean localization errors ranged from 1.694 mm
+MRI projection figures. The mean localization errors ranged from 1.694 mm
 to 2.558 mm, while the maximum individual marker
-localization error was 4.115 mm.
-
-The results demonstrate the feasibility of the
+localization error was 4.115 mm. The results demonstrate the feasibility of the
 implemented orientation-assisted localization method
 under the stated assumptions, while identifying
 the residual uncertainty associated with overlapping
-projections.
-
-All 12 marker localization unit tests and all 37
+projections. All 12 marker localization unit tests and all 37
 repository unit tests passed successfully.
