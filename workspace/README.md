@@ -239,3 +239,64 @@ These joint ranges describe the limits required for complete
 prostate coverage. Not every combination of joint settings
 within these ranges necessarily places the needle tip inside
 the prostate.
+
+
+## 8. Software Implementation and Validation
+
+The workspace module calculates the analytical joint limits
+and reuses the existing forward and inverse kinematics
+implementations developed in Part A.
+
+Numerical validation uses 10,000 uniformly distributed
+targets inside the spherical prostate with a fixed random
+seed of 42 to ensure reproducibility.
+
+The validation checks whether each target can be reached
+within the calculated joint limits and whether forward
+kinematics reconstructs the original target.
+
+Unit tests also verify the exact boundary points associated
+with the minimum and maximum joint settings.
+
+### 8.1 Running the Unit Tests
+
+From the repository root, run:
+
+```bash
+python -m unittest workspace.test_workspace -v
+```
+
+### 8.2 Running the Validation Example
+
+```bash
+python -m workspace.examples
+```
+
+### 8.3 Validation Results
+
+All eight unit tests passed successfully.
+
+| Validation Metric | Result |
+| --- | ---: |
+| Unit tests passed | 8/8 |
+| Total sampled targets | 10,000 |
+| Reachable targets | 10,000 |
+| Sampled workspace coverage | 100% |
+| Maximum reconstruction error | 2.131628e-14 mm |
+| Mean reconstruction error | 3.869125e-15 mm |
+| Overall validation | PASS |
+
+The numerical results agree with the analytical joint
+limits. All 10,000 sampled targets were reachable within
+the calculated joint ranges.
+
+The negligible reconstruction errors are consistent with
+floating-point rounding. These results support the
+analytical workspace derivation under the stated ideal
+kinematic assumptions.
+
+The validation does not account for mechanical collisions,
+anatomical constraints, or needle deflection.
+
+Recorded numerical results are available in
+[results/validation.txt](results/validation.txt).

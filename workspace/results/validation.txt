@@ -1,0 +1,23 @@
+﻿Q2 - Robot Workspace Validation
+=============================================
+
+Prostate geometry
+Center: [  0. -55.  50.] mm
+Radius: 30.0 mm
+
+Required joint ranges
+Longitudinal translation: [-47.426, 37.426] mm
+  Total range: 84.853 mm
+Axial rotation: [-33.056, 33.056] deg
+  Total range: 66.111 deg
+Needle insertion: [35.355, 120.208] mm
+  Total range: 84.853 mm
+
+Numerical workspace validation
+Total targets: 10000
+Reachable targets: 10000
+Coverage: 100.00%
+Maximum reconstruction error: 2.131628e-14 mm
+Mean reconstruction error: 3.869125e-15 mm
+
+Validation: PASS
