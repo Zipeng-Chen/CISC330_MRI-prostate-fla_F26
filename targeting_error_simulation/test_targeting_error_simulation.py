@@ -27,7 +27,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Calculate reusable target locations."""
+        """Calculates reusable target locations."""
 
         cls.locations = find_best_worst_targets()
 
@@ -42,14 +42,14 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 1. Maximum allowable TRE
 
     def test_maximum_tre(self):
-        """Verify the maximum TRE calculated in Q4."""
+        """Verifies maximum TRE calculated in Q4."""
 
         self.assertAlmostEqual(MAX_TRE_MM, 3.0)
 
     # 2. Analytical marker geometry
 
     def test_marker_centroid(self):
-        """Verify the analytical marker centroid."""
+        """Verifies analytical marker centroid."""
 
         expected = np.array([
             0.0,
@@ -66,7 +66,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_marker_principal_axes(self):
-        """Verify orthonormal principal axes and positive denominators."""
+        """Verifies orthonormal principal axes / positive denominators."""
 
         _, axes, denominators = marker_geometry()
 
@@ -81,7 +81,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_amplification_at_centroid(self):
-        """Verify the analytical amplification at the marker centroid."""
+        """Verifies analytical amplification at marker centroid."""
 
         centroid = MARKERS.mean(axis=0)
 
@@ -97,7 +97,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 3. Workspace sampling
 
     def test_workspace_grid(self):
-        """Verify the number and validity of workspace grid points."""
+        """Verifies number and validity of workspace grid points."""
 
         targets = sample_workspace(step_mm=1.0)
 
@@ -118,7 +118,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_workspace_membership(self):
-        """Verify interior, boundary and exterior target positions."""
+        """Verifies interior, boundary, and exterior target positions."""
 
         self.assertTrue(
             is_inside_workspace(PROSTATE_CENTER)
@@ -147,7 +147,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 4. Best and worst target locations
 
     def test_best_worst_inside_workspace(self):
-        """Verify both calculated targets lie inside the workspace."""
+        """Verifies both calculated targets lie inside workspace."""
 
         self.assertTrue(
             is_inside_workspace(self.best_target)
@@ -158,7 +158,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_best_worst_amplification(self):
-        """Verify the expected analytical amplification factors."""
+        """Verifies expected analytical amplification factors."""
 
         self.assertAlmostEqual(
             self.locations["best_amplification"],
@@ -178,7 +178,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_extrema_against_workspace_grid(self):
-        """Verify refined extrema bound all sampled grid values."""
+        """Verifies refined extrema bound all sampled grid values."""
 
         targets = sample_workspace(step_mm=1.0)
 
@@ -197,7 +197,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 5. Gaussian marker localization noise
 
     def test_gaussian_noise_distribution(self):
-        """Verify Gaussian noise shape, mean and standard deviation."""
+        """Verifies Gaussian noise shape, mean and standard deviation."""
 
         noise = generate_standard_noise(
             trials=10000,
@@ -220,7 +220,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_noise_reproducibility(self):
-        """Verify identical seeds produce identical Gaussian samples."""
+        """Verifies identical seeds produce identical Gaussian samples."""
 
         first = generate_standard_noise(
             trials=100,
@@ -240,7 +240,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 6. Monte Carlo TRE simulation
 
     def test_perfect_marker_localization(self):
-        """Verify zero marker uncertainty produces negligible TRE."""
+        """Verifies zero marker uncertainty produces negligible TRE."""
 
         errors = simulate_tre(
             self.targets,
@@ -260,7 +260,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_gaussian_error_propagation(self):
-        """Compare simulated RMS TRE with analytical predictions."""
+        """Compares simulated RMS TRE with analytical predictions."""
 
         sigma = 1.0
 
@@ -294,7 +294,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 7. Statistical TRE calculations
 
     def test_tre_statistics(self):
-        """Verify statistical calculations using known TRE values."""
+        """Verifies statistical calculations using known TRE values."""
 
         errors = np.array([
             [0.0, 1.0],
@@ -331,7 +331,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_rms_mle_conversion(self):
-        """Verify conversion from per-coordinate sigma to RMS MLE."""
+        """Verifies conversion from per-coordinate sigma to RMS MLE."""
 
         result = evaluate_sigma(
             self.targets,
@@ -347,7 +347,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 8. Gaussian error sweep
 
     def test_sigma_sweep(self):
-        """Verify the sweep starts at zero and TRE increases."""
+        """Verifies sweep starts at zero and TRE increases."""
 
         results = sigma_sweep(
             self.best_target,
@@ -386,7 +386,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 9. Maximum tolerable marker localization uncertainty
 
     def test_threshold_detection(self):
-        """Verify the last passing and first failing sigma values."""
+        """Verifies last passing and first failing sigma values."""
 
         results = [
             {
@@ -427,7 +427,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_exact_threshold_is_accepted(self):
-        """Verify TRE equal to 3 mm satisfies the Q4 condition."""
+        """Verifies TRE equal to 3 mm satisfies the Q4 condition."""
 
         results = [
             {
@@ -455,7 +455,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
         )
 
     def test_threshold_refinement(self):
-        """Verify refined tolerances satisfy the acceptance criterion."""
+        """Verifies refined tolerances satisfy acceptance criterion."""
 
         trials = 1000
         seed = 42
@@ -519,7 +519,7 @@ class TestTargetingErrorSimulation(unittest.TestCase):
     # 10. Invalid input handling
 
     def test_invalid_inputs(self):
-        """Verify invalid simulation parameters are rejected."""
+        """Verifies invalid simulation parameters are rejected."""
 
         with self.assertRaises(ValueError):
             sample_workspace(step_mm=0.0)
