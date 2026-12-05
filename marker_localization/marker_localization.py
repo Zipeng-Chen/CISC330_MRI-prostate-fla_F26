@@ -11,7 +11,7 @@ SAMPLE_SPACING_MM = 1.0
 
 
 def load_mri_data(csv_path):
-    """Load MRI projection signals from a CSV file."""
+    """Loads MRI projection signals from CSV file."""
 
     data = np.genfromtxt(
         csv_path,
@@ -53,7 +53,7 @@ def load_mri_data(csv_path):
 
 
 def smooth_signal(signal):
-    """Reduce signal noise using a weighted moving average."""
+    """Reduces signal noise using weighted moving average."""
 
     signal = np.asarray(signal, dtype=float)
 
@@ -65,7 +65,7 @@ def smooth_signal(signal):
 
 
 def estimate_peak_center(positions, signal, index):
-    """Estimate a sub-sample peak centre using quadratic interpolation."""
+    """Estimates sub-sample peak centre with quadratic interpolation."""
 
     if index == 0 or index == len(signal) - 1:
         return float(positions[index])
@@ -94,7 +94,7 @@ def detect_peaks(
     min_height=0.12,
     min_separation_mm=4.0
 ):
-    """Detect significant MRI projection peaks without SciPy."""
+    """Detects significant MRI projection peaks"""
 
     positions = np.asarray(positions, dtype=float)
     signal = np.asarray(signal, dtype=float)
@@ -159,7 +159,7 @@ def detect_peaks(
 
 
 def detect_projection_peaks(positions, signals):
-    """Detect marker projection peaks independently along X, Y and Z."""
+    """Detects marker projection peaks independently along X, Y, Z."""
 
     return {
         axis: detect_peaks(positions, signals[:, i])
@@ -169,7 +169,7 @@ def detect_projection_peaks(positions, signals):
 
 
 def marker_distances(markers):
-    """Calculate the three pairwise marker distances."""
+    """Calculates 3 pairwise marker distances."""
 
     markers = np.asarray(markers, dtype=float)
 
@@ -181,10 +181,8 @@ def marker_distances(markers):
 
 
 def axis_assignments(peaks):
-    """Generate possible marker assignments along one axis.
-
-    Repeated coordinates are permitted to account for
-    overlapping marker projections.
+    """Generates possible marker assignments along 1 axis.
+        Repeated coordinates are permitted to account for overlapping marker projections.
     """
 
     peaks = np.asarray(peaks, dtype=float)
@@ -207,7 +205,7 @@ def axis_assignments(peaks):
 
 
 def associate_markers(peaks):
-    """Associate projection peaks using rigid marker geometry."""
+    """Associates projection peaks with rigid marker geometry."""
 
     reference_distances = marker_distances(MARKERS)
 
@@ -246,7 +244,7 @@ def associate_markers(peaks):
 
 
 def localize_markers(csv_path):
-    """Execute the complete MRI marker localization pipeline."""
+    """Executes complete MRI marker localization pipeline."""
 
     positions, signals = load_mri_data(csv_path)
 
@@ -260,10 +258,9 @@ def localize_markers(csv_path):
 
 
 def orientation_error(markers, approximate_rotation):
-    """Calculate consistency with an approximate robot orientation.
-
-    Relative marker displacement vectors are used so that
-    the calculation is independent of robot translation.
+    """Calculate consistency with approximate robot orientation.
+       Relative marker displacement vectors are used so calculation 
+       is independent of robot translation.
     """
 
     expected = MARKERS @ approximate_rotation.T
@@ -304,9 +301,8 @@ def resolve_ambiguity(
     approximate_rotation,
     geometry_tolerance_mm=2.0
 ):
-    """Resolve marker ambiguity using an approximate orientation.
-
-    Only geometrically plausible configurations are considered.
+    """Resolves marker ambiguity using an approximate orientation.
+       Only geometrically plausible configurations considered.
     """
 
     minimum_error = result["geometry_error_mm"]
