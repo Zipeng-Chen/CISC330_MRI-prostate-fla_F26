@@ -58,25 +58,13 @@ $$
 For the three reference markers:
 
 $$
-\bar{M}=
-\frac{1}{3}
-\begin{bmatrix}
-0+0+0\\
--60+0-10\\
--100-100-20
-\end{bmatrix}
+\bar{M}=\frac{1}{3}\begin{bmatrix}0+0+0\\-60+0-10\\-100-100-20\end{bmatrix}
 $$
 
 Therefore:
 
 $$
-\bar{M}=
-\begin{bmatrix}
-0\\
--23.333333\\
--73.333333
-\end{bmatrix}
-\text{ mm}
+\bar{M}=\begin{bmatrix}0\\-23.333333\\-73.333333\end{bmatrix}\text{ mm}
 $$
 
 ### 2.2 Marker Scatter Matrix
@@ -150,35 +138,19 @@ $$
 Under the small-error approximation, the expected squared TRE is:
 
 $$
-\mathbb{E}[TRE^2(T)]
-\approx
-\sigma^2
-\left(
-\frac{3}{N}
-+
-\sum_{k=1}^{3}
-\frac{d_k^2(T)}{D_k}
-\right)
+\mathbb{E}[TRE^2(T)]\approx\sigma^2\left(\frac{3}{N}+\sum_{k=1}^{3}\frac{d_k^2(T)}{D_k}\right)
 $$
 
 The dimensionless RMS TRE amplification factor is therefore:
 
 $$
-A(T)=
-\sqrt{
-\frac{3}{N}
-+
-\sum_{k=1}^{3}
-\frac{d_k^2(T)}{D_k}
-}
+A(T)=\sqrt{\frac{3}{N}+\sum_{k=1}^{3}\frac{d_k^2(T)}{D_k}}
 $$
 
 The predicted RMS TRE at target $T$ is:
 
 $$
-TRE_{\mathrm{RMS}}(T)
-\approx
-\sigma A(T)
+TRE_{\mathrm{RMS}}(T)\approx\sigma A(T)
 $$
 
 This equation accounts for both translational and rotational registration uncertainty.
@@ -196,15 +168,11 @@ The worst target location is defined as the position that maximizes the same amp
 The optimization objectives are:
 
 $$
-T_{\mathrm{best}}
-=
-\mathrm{argmin}_{T\in W} A(T)
+T_{\mathrm{best}}=\mathrm{argmin}_{T\in W}A(T)
 $$
 
 $$
-T_{\mathrm{worst}}
-=
-\mathrm{argmax}_{T\in W} A(T)
+T_{\mathrm{worst}}=\mathrm{argmax}_{T\in W}A(T)
 $$
 
 where $W$ represents the spherical prostate workspace.
@@ -240,25 +208,19 @@ Both calculated target locations lie approximately on the prostate boundary.
 The predicted RMS TRE at the best target is:
 
 $$
-TRE_{\mathrm{RMS,best}}
-\approx 2.386569\sigma
+TRE_{\mathrm{RMS,best}}\approx2.386569\sigma
 $$
 
 The predicted RMS TRE at the worst target is:
 
 $$
-TRE_{\mathrm{RMS,worst}}
-\approx 3.750272\sigma
+TRE_{\mathrm{RMS,worst}}\approx3.750272\sigma
 $$
 
 The ratio between the worst and best amplification factors is:
 
 $$
-\frac{A(T_{\mathrm{worst}})}
-{A(T_{\mathrm{best}})}
-=
-\frac{3.750272}{2.386569}
-\approx 1.5714
+\frac{A(T_{\mathrm{worst}})}{A(T_{\mathrm{best}})}=\frac{3.750272}{2.386569}\approx1.5714
 $$
 
 Therefore, the worst target is approximately 57.14% more sensitive to marker localization uncertainty than the best target according to the analytical RMS TRE model.
@@ -296,19 +258,13 @@ $$
 Equivalently:
 
 $$
-\tilde{M}_i=
-\begin{bmatrix}
-x_i+\epsilon_{ix}\\
-y_i+\epsilon_{iy}\\
-z_i+\epsilon_{iz}
-\end{bmatrix}
+\tilde{M}_i=\begin{bmatrix}x_i+\epsilon_{ix}\\y_i+\epsilon_{iy}\\z_i+\epsilon_{iz}\end{bmatrix}
 $$
 
-where:
+where the three coordinate errors are independently distributed as:
 
 $$
-\epsilon_{ix},\epsilon_{iy},\epsilon_{iz}
-\sim\mathcal{N}(0,\sigma^2)
+\epsilon_{ix},\epsilon_{iy},\epsilon_{iz}\sim\mathcal{N}(0,\sigma^2)
 $$
 
 The Euclidean marker localization error is:
@@ -347,11 +303,7 @@ In each trial:
 Let the estimated registration transformation be:
 
 $$
-\hat{H}=
-\begin{bmatrix}
-\hat{R}&\hat{t}\\
-0&1
-\end{bmatrix}
+\hat{H}=\begin{bmatrix}\hat{R}&\hat{t}\\0&1\end{bmatrix}
 $$
 
 The estimated target position in the robot coordinate frame is:
@@ -406,32 +358,19 @@ For each target and noise level, the following statistical measures were calcula
 For $K$ Monte Carlo trials, the mean TRE is:
 
 $$
-TRE_{\mathrm{mean}}
-=
-\frac{1}{K}\sum_{j=1}^{K}TRE_j
+TRE_{\mathrm{mean}}=\frac{1}{K}\sum_{j=1}^{K}TRE_j
 $$
 
 The RMS TRE is:
 
 $$
-TRE_{\mathrm{RMS}}
-=
-\sqrt{
-\frac{1}{K}
-\sum_{j=1}^{K}TRE_j^2
-}
+TRE_{\mathrm{RMS}}=\sqrt{\frac{1}{K}\sum_{j=1}^{K}TRE_j^2}
 $$
 
 The successful targeting percentage is:
 
 $$
-P_{\mathrm{success}}
-=
-\frac{
-\sum_{j=1}^{K}
-\mathbf{1}(TRE_j\leq TRE_{\max})
-}{K}
-\times100
+P_{\mathrm{success}}=\frac{\sum_{j=1}^{K}\mathbf{1}(TRE_j\leq TRE_{\max})}{K}\times100
 $$
 
 where $\mathbf{1}$ is the indicator function.
@@ -565,14 +504,11 @@ $$
 The corresponding theoretical RMS marker localization error is:
 
 $$
-MLE_{\mathrm{RMS,best}}
-=
-\sqrt{3}(0.720)
+MLE_{\mathrm{RMS,best}}=\sqrt{3}(0.720)
 $$
 
 $$
-MLE_{\mathrm{RMS,best}}
-\approx1.247\text{ mm}
+MLE_{\mathrm{RMS,best}}\approx1.247\text{ mm}
 $$
 
 At this uncertainty level:
@@ -593,14 +529,11 @@ $$
 The corresponding theoretical RMS marker localization error is:
 
 $$
-MLE_{\mathrm{RMS,worst}}
-=
-\sqrt{3}(0.450)
+MLE_{\mathrm{RMS,worst}}=\sqrt{3}(0.450)
 $$
 
 $$
-MLE_{\mathrm{RMS,worst}}
-\approx0.779\text{ mm}
+MLE_{\mathrm{RMS,worst}}\approx0.779\text{ mm}
 $$
 
 At this uncertainty level:
@@ -630,9 +563,7 @@ The worst target tolerates less marker localization uncertainty than the best ta
 The relative reduction in tolerable standard deviation is:
 
 $$
-\frac{0.720-0.450}{0.720}\times100
-=
-37.5\%
+\frac{0.720-0.450}{0.720}\times100=37.5\%
 $$
 
 Therefore, the worst target tolerates 37.5% less Gaussian marker localization uncertainty than the best target.
@@ -642,18 +573,11 @@ Therefore, the worst target tolerates 37.5% less Gaussian marker localization un
 To satisfy the targeting error requirement at both evaluated target locations, the smaller of the two calculated tolerances is selected:
 
 $$
-\sigma_{\max}
-=
-\min(
-\sigma_{\max,\mathrm{best}},
-\sigma_{\max,\mathrm{worst}}
-)
+\sigma_{\max}=\min(\sigma_{\max,\mathrm{best}},\sigma_{\max,\mathrm{worst}})
 $$
 
 $$
-\sigma_{\max}
-=
-\min(0.720,0.450)
+\sigma_{\max}=\min(0.720,0.450)
 $$
 
 $$
@@ -663,9 +587,7 @@ $$
 The corresponding theoretical RMS marker localization error is:
 
 $$
-MLE_{\mathrm{RMS}}
-=
-\sqrt{3}(0.450)
+MLE_{\mathrm{RMS}}=\sqrt{3}(0.450)
 $$
 
 $$
@@ -911,17 +833,13 @@ A total of 113,081 prostate workspace positions were evaluated, followed by loca
 The estimated best target location was:
 
 $$
-T_{\mathrm{best}}
-=
-(0,-39.974,24.034)\text{ mm}
+T_{\mathrm{best}}=(0,-39.974,24.034)\text{ mm}
 $$
 
 The estimated worst target location was:
 
 $$
-T_{\mathrm{worst}}
-=
-(0,-73.889,73.307)\text{ mm}
+T_{\mathrm{worst}}=(0,-73.889,73.307)\text{ mm}
 $$
 
 The corresponding analytical RMS TRE amplification factors were 2.386569 and 3.750272, respectively.
@@ -951,3 +869,4 @@ $$
 The results were verified through analytical calculations, Monte Carlo simulation, three visualizations, 20 Q7 unit tests and 57 complete repository tests.
 
 The simulation demonstrates that marker localization accuracy is an important factor in achieving the required targeting accuracy and that tolerable localization uncertainty depends on the spatial position of the intended target.
+
