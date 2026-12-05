@@ -32,7 +32,7 @@ DATA_DIRECTORY = Path(__file__).parent / "data"
 class TestMarkerLocalization(unittest.TestCase):
 
     def test_load_mri_data(self):
-        """Verify CSV dimensions and normalized intensities."""
+        """Verifies CSV dimensions, normalized intensities."""
 
         positions, signals = load_mri_data(
             DATA_DIRECTORY / "Case-1-ideal_home.csv"
@@ -50,7 +50,7 @@ class TestMarkerLocalization(unittest.TestCase):
         self.assertTrue(np.all(signals <= 1))
 
     def test_smooth_constant_signal(self):
-        """Smoothing should preserve a constant signal."""
+        """Smoothing preserves constant signal."""
 
         signal = np.full(10, 0.5)
 
@@ -60,7 +60,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_peak_center(self):
-        """A symmetric peak should retain its centre."""
+        """A symmetric peak would retain its centre."""
 
         positions = np.array([-1.0, 0.0, 1.0])
         signal = np.array([0.2, 1.0, 0.2])
@@ -74,7 +74,7 @@ class TestMarkerLocalization(unittest.TestCase):
         self.assertAlmostEqual(center, 0.0)
 
     def test_synthetic_peak_detection(self):
-        """Detect two separated synthetic marker peaks."""
+        """Detects 2 separated synthetic marker peaks."""
 
         positions = np.arange(-50.0, 51.0)
 
@@ -97,7 +97,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_reference_marker_distances(self):
-        """Verify the known rigid marker geometry."""
+        """Verifies known rigid marker geometry."""
 
         expected = [
             60.0,
@@ -111,7 +111,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_overlapping_axis_assignments(self):
-        """Allow multiple markers to share a projection."""
+        """Allows multiple markers to share projection."""
 
         self.assertEqual(
             len(axis_assignments([0.0])),
@@ -129,7 +129,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_ideal_marker_association(self):
-        """Recover the ideal geometry using exact projections."""
+        """Recovers ideal geometry using exact projections."""
 
         peaks = {
             "X": np.unique(MARKERS[:, 0]),
@@ -156,7 +156,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_orientation_error(self):
-        """Matching orientations should produce zero error."""
+        """Matching orientations should produce 0 error."""
 
         error = orientation_error(
             MARKERS,
@@ -170,7 +170,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_projection_peak_counts(self):
-        """Verify detected peak counts for all datasets."""
+        """Verifies detected peak counts for all datasets."""
 
         expected_counts = {
             "Case-1-ideal_home.csv": (1, 3, 2),
@@ -200,7 +200,7 @@ class TestMarkerLocalization(unittest.TestCase):
                 self.assertEqual(counts, expected)
 
     def test_geometry_ambiguity(self):
-        """Verify that geometric ambiguity is identified."""
+        """Verifies geometric ambiguity is identified."""
 
         result = localize_markers(
             DATA_DIRECTORY / "Case-4-rx30_rz15.csv"
@@ -219,7 +219,7 @@ class TestMarkerLocalization(unittest.TestCase):
         self.assertEqual(count, 4)
 
     def test_orientation_assisted_association(self):
-        """Verify that orientation resolves the X30 Z15 case."""
+        """Verifies orientation resolves X30 Z15 case."""
 
         filename = "Case-4-rx30_rz15.csv"
 
@@ -245,7 +245,7 @@ class TestMarkerLocalization(unittest.TestCase):
         )
 
     def test_all_case_localization(self):
-        """Check localization against observed regression limits."""
+        """Checks localization against observed regression limits."""
 
         predictions = predicted_marker_positions()
         orientations = approximate_orientations()
