@@ -18,7 +18,7 @@ PROSTATE_CENTER = np.array([0.0, -RADIAL_DISTANCE, 50.0])
 
 
 def joint_limits():
-    """Calculate the required joint limits for prostate coverage."""
+    """Calculates required joint limits for prostate coverage"""
     radius = PROSTATE_RADIUS
     distance = RADIAL_DISTANCE
     alpha = np.deg2rad(NEEDLE_ANGLE_DEG)
@@ -32,7 +32,7 @@ def joint_limits():
     t_min = center_translation - translation_variation
     t_max = center_translation + translation_variation
 
-    # Axial rotation limits
+    # Axial rotations limits
     theta_max = np.rad2deg(np.arcsin(radius / distance))
 
     # Needle insertion limits
@@ -47,7 +47,7 @@ def joint_limits():
 
 
 def is_inside_prostate(target, tolerance=1e-9):
-    """Check whether a target lies inside the spherical prostate."""
+    """Checks whether target lies inside spherical prostate."""
     target = np.asarray(target, dtype=float)
 
     if target.shape != (3,) or not np.isfinite(target).all():
@@ -59,7 +59,7 @@ def is_inside_prostate(target, tolerance=1e-9):
 
 
 def within_joint_limits(settings, tolerance=1e-9):
-    """Check whether joint settings satisfy the workspace limits."""
+    """Check whether joint settings satisfy workspace limits."""
     settings = np.asarray(settings, dtype=float)
 
     if settings.shape != (3,) or not np.isfinite(settings).all():
@@ -74,7 +74,7 @@ def within_joint_limits(settings, tolerance=1e-9):
 
 
 def sample_prostate(n=10000, seed=42):
-    """Generate uniformly distributed targets inside the prostate."""
+    """Generates uniformly distributed targets inside prostate."""
     if n <= 0:
         raise ValueError("Number of samples must be positive")
 
@@ -91,7 +91,7 @@ def sample_prostate(n=10000, seed=42):
 
 
 def validate_workspace(targets):
-    """Validate joint limits and forward/inverse kinematics."""
+    """Validates joint limits and forward/inverse kinematics."""
     targets = np.asarray(targets, dtype=float)
 
     if (
