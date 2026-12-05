@@ -1,0 +1,152 @@
+﻿=================================================================
+Case-1-ideal_home.csv
+=================================================================
+
+Detected projection peaks:
+X: [1.3] mm
+Y: [-6.0000e+01 -1.0214e+01 -3.6000e-02] mm
+Z: [-98.816 -19.154] mm
+
+Marker localization results:
+
+M1:
+  Predicted: [   0.  -60. -100.] mm
+  Localized: [  1.3   -60.    -98.816] mm
+  Localization error: 1.759 mm
+
+M2:
+  Predicted: [   0.    0. -100.] mm
+  Localized: [ 1.3000e+00 -3.6000e-02 -9.8816e+01] mm
+  Localization error: 1.759 mm
+
+M3:
+  Predicted: [  0. -10. -20.] mm
+  Localized: [  1.3   -10.214 -19.154] mm
+  Localization error: 1.566 mm
+
+Association results:
+  Total candidates: 36
+  Equally optimal geometry candidates: 2
+  Plausible candidates: 2
+  Geometry RMS error: 0.294 mm
+  Orientation RMS error: 0.090 deg
+
+Localization accuracy:
+  Mean MLE: 1.694 mm
+  RMS MLE: 1.697 mm
+  Maximum MLE: 1.759 mm
+
+=================================================================
+Case-2-rx30.csv
+=================================================================
+
+Detected projection peaks:
+X: [1.311] mm
+Y: [-2.333 49.633] mm
+Z: [-115.     -85.684  -21.833] mm
+
+Marker localization results:
+
+M1:
+  Predicted: [   0.      -1.962 -116.603] mm
+  Localized: [   1.311   -2.333 -115.   ] mm
+  Localization error: 2.103 mm
+
+M2:
+  Predicted: [  0.     50.    -86.603] mm
+  Localized: [  1.311  49.633 -85.684] mm
+  Localization error: 1.642 mm
+
+M3:
+  Predicted: [  0.      1.34  -22.321] mm
+  Localized: [  1.311  -2.333 -21.833] mm
+  Localization error: 3.930 mm
+
+Association results:
+  Total candidates: 36
+  Equally optimal geometry candidates: 2
+  Plausible candidates: 2
+  Geometry RMS error: 1.209 mm
+  Orientation RMS error: 6.269 deg
+
+Localization accuracy:
+  Mean MLE: 2.558 mm
+  RMS MLE: 2.743 mm
+  Maximum MLE: 3.930 mm
+
+=================================================================
+Case-3-rx30_ry30.csv
+=================================================================
+
+Detected projection peaks:
+X: [-56.82  -41.838 -11.939] mm
+Y: [-2.137 49.695] mm
+Z: [-99.293 -74.317 -18.779] mm
+
+Marker localization results:
+
+M1:
+  Predicted: [ -58.301   -1.962 -100.981] mm
+  Localized: [-56.82   -2.137 -99.293] mm
+  Localization error: 2.253 mm
+
+M2:
+  Predicted: [-43.301  50.    -75.   ] mm
+  Localized: [-41.838  49.695 -74.317] mm
+  Localization error: 1.643 mm
+
+M3:
+  Predicted: [-11.16   1.34 -19.33] mm
+  Localized: [-11.939  -2.137 -18.779] mm
+  Localization error: 3.605 mm
+
+Association results:
+  Total candidates: 216
+  Equally optimal geometry candidates: 2
+  Plausible candidates: 2
+  Geometry RMS error: 1.415 mm
+  Orientation RMS error: 7.128 deg
+
+Localization accuracy:
+  Mean MLE: 2.501 mm
+  RMS MLE: 2.632 mm
+  Maximum MLE: 3.605 mm
+
+=================================================================
+Case-4-rx30_rz15.csv
+=================================================================
+
+Detected projection peaks:
+X: [-11.795   1.72 ] mm
+Y: [-2.233 48.375] mm
+Z: [-115.016  -85.667  -21.844] mm
+
+Marker localization results:
+
+M1:
+  Predicted: [   0.508   -1.895 -116.603] mm
+  Localized: [   1.72    -2.233 -115.016] mm
+  Localization error: 2.025 mm
+
+M2:
+  Predicted: [-12.941  48.296 -86.603] mm
+  Localized: [-11.795  48.375 -85.667] mm
+  Localization error: 1.481 mm
+
+M3:
+  Predicted: [ -0.347   1.294 -22.321] mm
+  Localized: [  1.72   -2.233 -21.844] mm
+  Localization error: 4.115 mm
+
+Association results:
+  Total candidates: 216
+  Equally optimal geometry candidates: 4
+  Plausible candidates: 12
+  Geometry RMS error: 1.309 mm
+  Orientation RMS error: 7.013 deg
+
+Localization accuracy:
+  Mean MLE: 2.541 mm
+  RMS MLE: 2.783 mm
+  Maximum MLE: 4.115 mm
+
