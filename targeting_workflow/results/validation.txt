@@ -1,0 +1,385 @@
+
+Q8 - TARGETING WORKFLOW
+
+1. EXPERIMENTAL GEOMETRY
+
+Phantom: Sun Nuclear Model 053L
+Geometry: Idealized spherical prostate
+MRI and robot home frames: Coincident
+
+Prostate centre: [  0. -55.  50.]
+Prostate radius: 30.0 mm
+Shaft radius: 15.0 mm
+
+Reference marker positions (mm):
+M1: [   0.  -60. -100.]
+M2: [   0.    0. -100.]
+M3: [  0. -10. -20.]
+
+Prescribed lesion targets (mm):
+T1: [-10. -50.  55.]
+T2: [ 10. -60.  55.]
+T3: [ 10. -55.  40.]
+
+2. TARGET-SPECIFIC JOINT CONFIGURATIONS
+
+Configuration      Translation (mm)      Rotation (deg)      Insertion (mm)
+Home                       0.000000            0.000000            0.000000
+T1                         4.009805          -11.309932           72.111026
+T2                        -5.827625            9.462322           86.023253
+T3                       -15.901699           10.304846           79.056942
+
+3. PREDICTED MRI MARKER POSITIONS
+
+Configuration: Home
+Marker             X (mm)         Y (mm)         Z (mm)
+M1               0.000000     -60.000000    -100.000000
+M2               0.000000       0.000000    -100.000000
+M3               0.000000     -10.000000     -20.000000
+
+Pairwise marker distances:
+M1-M2: 60.000000 mm
+M1-M3: 94.339811 mm
+M2-M3: 80.622577 mm
+Marker geometry error: 0.000000e+00 mm
+
+Configuration: T1
+Marker             X (mm)         Y (mm)         Z (mm)
+M1             -11.766968     -58.834841     -95.990195
+M2               0.000000       0.000000     -95.990195
+M3              -1.961161      -9.805807     -15.990195
+
+Pairwise marker distances:
+M1-M2: 60.000000 mm
+M1-M3: 94.339811 mm
+M2-M3: 80.622577 mm
+Marker geometry error: 0.000000e+00 mm
+
+Configuration: T2
+Marker             X (mm)         Y (mm)         Z (mm)
+M1               9.863939     -59.183635    -105.827625
+M2               0.000000       0.000000    -105.827625
+M3               1.643990      -9.863939     -25.827625
+
+Pairwise marker distances:
+M1-M2: 60.000000 mm
+M1-M3: 94.339811 mm
+M2-M3: 80.622577 mm
+Marker geometry error: 7.105427e-15 mm
+
+Configuration: T3
+Marker             X (mm)         Y (mm)         Z (mm)
+M1              10.733126     -59.032195    -115.901699
+M2               0.000000       0.000000    -115.901699
+M3               1.788854      -9.838699     -35.901699
+
+Pairwise marker distances:
+M1-M2: 60.000000 mm
+M1-M3: 94.339811 mm
+M2-M3: 80.622577 mm
+Marker geometry error: 0.000000e+00 mm
+
+4. TARGETING AND REGISTRATION RESULTS
+
+Configuration: Home
+
+Shaft pose (current robot to home):
+[[ 1. -0.  0.  0.]
+ [ 0.  1.  0.  0.]
+ [ 0.  0.  1.  0.]
+ [ 0.  0.  0.  1.]]
+
+Recovered MRI-to-current-robot transform:
+[[ 1.  0.  0.  0.]
+ [ 0.  1.  0.  0.]
+ [ 0. -0.  1. -0.]
+ [ 0.  0.  0.  1.]]
+
+Registration matrix error: 1.421085e-14
+Needle tip (mm): [0. 0. 0.]
+
+Configuration: T1
+
+Shaft pose (current robot to home):
+[[ 0.980581  0.196116  0.        0.      ]
+ [-0.196116  0.980581  0.        0.      ]
+ [ 0.        0.        1.        4.009805]
+ [ 0.        0.        0.        1.      ]]
+
+Recovered MRI-to-current-robot transform:
+[[ 0.980581 -0.196116 -0.        0.      ]
+ [ 0.196116  0.980581  0.        0.      ]
+ [ 0.        0.        1.       -4.009805]
+ [ 0.        0.        0.        1.      ]]
+
+Registration matrix error: 1.776357e-14
+Needle tip (mm): [-10. -50.  55.]
+Desired target (mm): [-10. -50.  55.]
+Targeting error: 1.020439e-14 mm
+Target in current robot frame (mm): [-9.86246383e-15 -5.09901951e+01  5.09901951e+01]
+Expected local needle tip (mm): [  0.         -50.99019514  50.99019514]
+Local alignment error: 1.215546e-14 mm
+Inside prostate workspace: True
+Within joint limits: True
+
+Configuration: T2
+
+Shaft pose (current robot to home):
+[[ 0.986394 -0.164399  0.        0.      ]
+ [ 0.164399  0.986394  0.        0.      ]
+ [ 0.        0.        1.       -5.827625]
+ [ 0.        0.        0.        1.      ]]
+
+Recovered MRI-to-current-robot transform:
+[[ 0.986394  0.164399  0.        0.      ]
+ [-0.164399  0.986394 -0.       -0.      ]
+ [-0.       -0.        1.        5.827625]
+ [ 0.        0.        0.        1.      ]]
+
+Registration matrix error: 4.263256e-14
+Needle tip (mm): [ 10. -60.  55.]
+Desired target (mm): [ 10. -60.  55.]
+Targeting error: 1.776357e-15 mm
+Target in current robot frame (mm): [ 6.98935445e-15 -6.08276253e+01  6.08276253e+01]
+Expected local needle tip (mm): [  0.        -60.8276253  60.8276253]
+Local alignment error: 5.727151e-14 mm
+Inside prostate workspace: True
+Within joint limits: True
+
+Configuration: T3
+
+Shaft pose (current robot to home):
+[[  0.98387   -0.178885   0.         0.      ]
+ [  0.178885   0.98387    0.         0.      ]
+ [  0.         0.         1.       -15.901699]
+ [  0.         0.         0.         1.      ]]
+
+Recovered MRI-to-current-robot transform:
+[[ 0.98387   0.178885  0.        0.      ]
+ [-0.178885  0.98387   0.        0.      ]
+ [ 0.       -0.        1.       15.901699]
+ [ 0.        0.        0.        1.      ]]
+
+Registration matrix error: 1.421085e-14
+Needle tip (mm): [ 10. -55.  40.]
+Desired target (mm): [ 10. -55.  40.]
+Targeting error: 1.776357e-15 mm
+Target in current robot frame (mm): [ 2.85577668e-15 -5.59016994e+01  5.59016994e+01]
+Expected local needle tip (mm): [  0.         -55.90169944  55.90169944]
+Local alignment error: 3.190450e-14 mm
+Inside prostate workspace: True
+Within joint limits: True
+
+5. WORKFLOW VALIDATION
+
+Numerical tolerance: 1e-09
+
+Configuration: Home
+  marker_geometry_preserved: PASS
+  registration_recovered: PASS
+  trajectory_endpoint_correct: PASS
+  home_transform_identity: PASS
+  needle_retracted: PASS
+  Trajectory endpoint error: 0.000000e+00 mm
+  Overall configuration: PASS
+
+Configuration: T1
+  marker_geometry_preserved: PASS
+  registration_recovered: PASS
+  trajectory_endpoint_correct: PASS
+  inside_workspace: PASS
+  within_joint_limits: PASS
+  target_reached: PASS
+  local_target_alignment: PASS
+  Trajectory endpoint error: 1.020439e-14 mm
+  Overall configuration: PASS
+
+Configuration: T2
+  marker_geometry_preserved: PASS
+  registration_recovered: PASS
+  trajectory_endpoint_correct: PASS
+  inside_workspace: PASS
+  within_joint_limits: PASS
+  target_reached: PASS
+  local_target_alignment: PASS
+  Trajectory endpoint error: 1.020439e-14 mm
+  Overall configuration: PASS
+
+Configuration: T3
+  marker_geometry_preserved: PASS
+  registration_recovered: PASS
+  trajectory_endpoint_correct: PASS
+  inside_workspace: PASS
+  within_joint_limits: PASS
+  target_reached: PASS
+  local_target_alignment: PASS
+  Trajectory endpoint error: 1.020439e-14 mm
+  Overall configuration: PASS
+
+Configurations validated: 4 / 4
+Overall workflow validation: PASS
+
+6. GENERATED VISUALIZATIONS
+Saved: home_configuration.png
+Saved: t1_configuration.png
+Saved: t2_configuration.png
+Saved: t3_configuration.png
+Saved: targeting_configurations.png
+
+Q8 targeting workflow completed.
+test_complete_workflow (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_complete_workflow) ... ok
+test_forward_inverse_consistency (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_forward_inverse_consistency) ... ok
+test_home_marker_positions (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_marker_positions) ... ok
+test_home_needle_retracted (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_needle_retracted) ... ok
+test_home_registration (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_registration) ... ok
+test_home_settings (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_settings) ... ok
+test_invalid_needle_trajectory (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_invalid_needle_trajectory) ... ok
+test_invalid_target_coordinates (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_invalid_target_coordinates) ... ok
+test_local_target_alignment (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_local_target_alignment) ... ok
+test_marker_geometry_preserved (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_marker_geometry_preserved) ... ok
+test_marker_on_rotation_axis (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_marker_on_rotation_axis) ... ok
+test_needle_trajectory_geometry (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_needle_trajectory_geometry) ... ok
+test_outside_workspace_rejected (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_outside_workspace_rejected) ... ok
+test_predicted_marker_positions (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_predicted_marker_positions) ... ok
+test_prescribed_targets (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_prescribed_targets) ... ok
+test_registration_inverse_shaft_pose (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_registration_inverse_shaft_pose) ... ok
+test_registration_maps_markers_to_reference (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_registration_maps_markers_to_reference) ... ok
+test_target_joint_configurations (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_target_joint_configurations) ... ok
+test_target_joint_limits (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_target_joint_limits) ... ok
+test_targets_inside_workspace (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_targets_inside_workspace) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.136s
+
+OK
+test_expected_tips (forward_kinematics.test_forward.ForwardTests.test_expected_tips) ... ok
+test_markers_move_with_shaft (forward_kinematics.test_forward.ForwardTests.test_markers_move_with_shaft) ... ok
+test_negative_insertion (forward_kinematics.test_forward.ForwardTests.test_negative_insertion) ... ok
+test_on_axis (inverse_kinematics.test_inverse.InverseTests.test_on_axis) ... ok
+test_three_kinematic_cases (inverse_kinematics.test_inverse.InverseTests.test_three_kinematic_cases) ... ok
+test_all_case_localization (marker_localization.test_marker_localization.TestMarkerLocalization.test_all_case_localization)
+Check localization against observed regression limits. ... ok
+test_geometry_ambiguity (marker_localization.test_marker_localization.TestMarkerLocalization.test_geometry_ambiguity)
+Verify that geometric ambiguity is identified. ... ok
+test_ideal_marker_association (marker_localization.test_marker_localization.TestMarkerLocalization.test_ideal_marker_association)
+Recover the ideal geometry using exact projections. ... ok
+test_load_mri_data (marker_localization.test_marker_localization.TestMarkerLocalization.test_load_mri_data)
+Verify CSV dimensions and normalized intensities. ... ok
+test_orientation_assisted_association (marker_localization.test_marker_localization.TestMarkerLocalization.test_orientation_assisted_association)
+Verify that orientation resolves the X30 Z15 case. ... ok
+test_orientation_error (marker_localization.test_marker_localization.TestMarkerLocalization.test_orientation_error)
+Matching orientations should produce zero error. ... ok
+test_overlapping_axis_assignments (marker_localization.test_marker_localization.TestMarkerLocalization.test_overlapping_axis_assignments)
+Allow multiple markers to share a projection. ... ok
+test_peak_center (marker_localization.test_marker_localization.TestMarkerLocalization.test_peak_center)
+A symmetric peak should retain its centre. ... ok
+test_projection_peak_counts (marker_localization.test_marker_localization.TestMarkerLocalization.test_projection_peak_counts)
+Verify detected peak counts for all datasets. ... ok
+test_reference_marker_distances (marker_localization.test_marker_localization.TestMarkerLocalization.test_reference_marker_distances)
+Verify the known rigid marker geometry. ... ok
+test_smooth_constant_signal (marker_localization.test_marker_localization.TestMarkerLocalization.test_smooth_constant_signal)
+Smoothing should preserve a constant signal. ... ok
+test_synthetic_peak_detection (marker_localization.test_marker_localization.TestMarkerLocalization.test_synthetic_peak_detection)
+Detect two separated synthetic marker peaks. ... ok
+test_above_maximum_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_above_maximum_tre)
+Verify incomplete coverage above the maximum TRE. ... ok
+test_at_maximum_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_at_maximum_tre)
+Verify complete coverage at internal tangency. ... ok
+test_below_maximum_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_below_maximum_tre)
+Verify coverage below the maximum TRE. ... ok
+test_equal_diameters (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_equal_diameters)
+Verify zero allowable TRE for equal sphere sizes. ... ok
+test_invalid_diameters (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_invalid_diameters)
+Reject nonpositive and nonfinite diameters. ... ok
+test_invalid_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_invalid_tre)
+Reject negative and nonfinite targeting errors. ... ok
+test_larger_lesion (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_larger_lesion)
+Reject lesions larger than the ablation zone. ... ok
+test_maximum_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_maximum_tre)
+Verify the analytical maximum TRE of 3 mm. ... ok
+test_zero_tre (maximum_targeting_error.test_maximum_targeting_error.TestMaximumTargetingError.test_zero_tre)
+Verify coverage when both centres coincide. ... ok
+test_collinear_markers (mri_to_robot_transform.test_registration.RegistrationTests.test_collinear_markers) ... ok
+test_three_registration_cases (mri_to_robot_transform.test_registration.RegistrationTests.test_three_registration_cases) ... ok
+test_calibration_recovers_measurements (needle_calibration.test_calibration.CalibrationTests.test_calibration_recovers_measurements) ... ok
+test_amplification_at_centroid (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_amplification_at_centroid)
+Verify the analytical amplification at the marker centroid. ... ok
+test_best_worst_amplification (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_best_worst_amplification)
+Verify the expected analytical amplification factors. ... ok
+test_best_worst_inside_workspace (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_best_worst_inside_workspace)
+Verify both calculated targets lie inside the workspace. ... ok
+test_exact_threshold_is_accepted (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_exact_threshold_is_accepted)
+Verify TRE equal to 3 mm satisfies the Q4 condition. ... ok
+test_extrema_against_workspace_grid (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_extrema_against_workspace_grid)
+Verify refined extrema bound all sampled grid values. ... ok
+test_gaussian_error_propagation (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_gaussian_error_propagation)
+Compare simulated RMS TRE with analytical predictions. ... ok
+test_gaussian_noise_distribution (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_gaussian_noise_distribution)
+Verify Gaussian noise shape, mean and standard deviation. ... ok
+test_invalid_inputs (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_invalid_inputs)
+Verify invalid simulation parameters are rejected. ... ok
+test_marker_centroid (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_marker_centroid)
+Verify the analytical marker centroid. ... ok
+test_marker_principal_axes (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_marker_principal_axes)
+Verify orthonormal principal axes and positive denominators. ... ok
+test_maximum_tre (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_maximum_tre)
+Verify the maximum TRE calculated in Q4. ... ok
+test_noise_reproducibility (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_noise_reproducibility)
+Verify identical seeds produce identical Gaussian samples. ... ok
+test_perfect_marker_localization (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_perfect_marker_localization)
+Verify zero marker uncertainty produces negligible TRE. ... ok
+test_rms_mle_conversion (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_rms_mle_conversion)
+Verify conversion from per-coordinate sigma to RMS MLE. ... ok
+test_sigma_sweep (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_sigma_sweep)
+Verify the sweep starts at zero and TRE increases. ... ok
+test_threshold_detection (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_threshold_detection)
+Verify the last passing and first failing sigma values. ... ok
+test_threshold_refinement (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_threshold_refinement)
+Verify refined tolerances satisfy the acceptance criterion. ... ok
+test_tre_statistics (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_tre_statistics)
+Verify statistical calculations using known TRE values. ... ok
+test_workspace_grid (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_workspace_grid)
+Verify the number and validity of workspace grid points. ... ok
+test_workspace_membership (targeting_error_simulation.test_targeting_error_simulation.TestTargetingErrorSimulation.test_workspace_membership)
+Verify interior, boundary and exterior target positions. ... ok
+test_complete_workflow (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_complete_workflow) ... ok
+test_forward_inverse_consistency (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_forward_inverse_consistency) ... ok
+test_home_marker_positions (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_marker_positions) ... ok
+test_home_needle_retracted (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_needle_retracted) ... ok
+test_home_registration (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_registration) ... ok
+test_home_settings (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_home_settings) ... ok
+test_invalid_needle_trajectory (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_invalid_needle_trajectory) ... ok
+test_invalid_target_coordinates (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_invalid_target_coordinates) ... ok
+test_local_target_alignment (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_local_target_alignment) ... ok
+test_marker_geometry_preserved (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_marker_geometry_preserved) ... ok
+test_marker_on_rotation_axis (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_marker_on_rotation_axis) ... ok
+test_needle_trajectory_geometry (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_needle_trajectory_geometry) ... ok
+test_outside_workspace_rejected (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_outside_workspace_rejected) ... ok
+test_predicted_marker_positions (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_predicted_marker_positions) ... ok
+test_prescribed_targets (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_prescribed_targets) ... ok
+test_registration_inverse_shaft_pose (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_registration_inverse_shaft_pose) ... ok
+test_registration_maps_markers_to_reference (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_registration_maps_markers_to_reference) ... ok
+test_target_joint_configurations (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_target_joint_configurations) ... ok
+test_target_joint_limits (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_target_joint_limits) ... ok
+test_targets_inside_workspace (targeting_workflow.test_targeting_workflow.TestTargetingWorkflow.test_targets_inside_workspace) ... ok
+test_analytical_joint_limits (workspace.test_workspace.TestWorkspace.test_analytical_joint_limits)
+Verify the analytical results from the README. ... ok
+test_insertion_extrema (workspace.test_workspace.TestWorkspace.test_insertion_extrema)
+Verify minimum and maximum needle insertion. ... ok
+test_outside_joint_limits (workspace.test_workspace.TestWorkspace.test_outside_joint_limits)
+Verify that settings outside each joint limit fail. ... ok
+test_outside_prostate (workspace.test_workspace.TestWorkspace.test_outside_prostate)
+Verify that an external target is rejected. ... ok
+test_prostate_center (workspace.test_workspace.TestWorkspace.test_prostate_center)
+Verify that the prostate center is reachable. ... ok
+test_random_workspace_coverage (workspace.test_workspace.TestWorkspace.test_random_workspace_coverage)
+Validate coverage of 10,000 sampled prostate targets. ... ok
+test_rotation_extrema (workspace.test_workspace.TestWorkspace.test_rotation_extrema)
+Verify the tangent points for axial rotation. ... ok
+test_translation_extrema (workspace.test_workspace.TestWorkspace.test_translation_extrema)
+Verify minimum and maximum translation. ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 4.301s
+
+OK

@@ -1,0 +1,406 @@
+﻿Q7 - TARGETING ERROR SIMULATION
+
+1. WORKSPACE TARGET LOCATIONS
+Prostate center: [  0. -55.  50.] mm
+Prostate radius: 30.0 mm
+Marker centroid: [  0.    -23.333 -73.333]
+Grid spacing: 1.0 mm
+Targets evaluated: 113081
+
+Best target:
+  Position: [  0.    -39.974  24.034] mm
+  RMS TRE amplification: 2.386569
+
+Worst target:
+  Position: [  0.    -73.889  73.307] mm
+  RMS TRE amplification: 3.750272
+
+Worst-to-best amplification ratio: 1.5714
+Relative increase: 57.14%
+
+Running Monte Carlo Gaussian error sweep...
+
+2. GAUSSIAN ERROR SWEEP
+Trials per noise level: 10000
+Random seed: 42
+Maximum allowable TRE: 3.000 mm
+Acceptance criterion: 95th-percentile TRE <= maxTRE
+
+  Sigma   RMS MLE   Best RMS  Worst RMS   Best P95  Worst P95    Best %   Worst %
+   0.00     0.000      0.000      0.000      0.000      0.000    100.00    100.00
+   0.10     0.173      0.240      0.378      0.412      0.664    100.00    100.00
+   0.20     0.346      0.480      0.755      0.824      1.327    100.00    100.00
+   0.30     0.520      0.720      1.133      1.236      1.990    100.00     99.72
+   0.40     0.693      0.959      1.511      1.648      2.655     99.99     97.54
+   0.50     0.866      1.199      1.889      2.060      3.320     99.70     91.71
+   0.60     1.039      1.439      2.266      2.473      3.984     98.64     83.10
+   0.70     1.212      1.679      2.644      2.884      4.650     95.86     73.82
+   0.80     1.386      1.919      3.022      3.297      5.319     91.86     64.19
+   0.90     1.559      2.159      3.400      3.708      5.984     86.33     55.84
+   1.00     1.732      2.399      3.778      4.123      6.655     80.08     48.80
+   1.10     1.905      2.639      4.156      4.537      7.326     73.70     42.69
+   1.20     2.078      2.879      4.534      4.947      7.995     66.93     36.99
+   1.30     2.252      3.119      4.912      5.360      8.660     60.97     32.05
+   1.40     2.425      3.359      5.290      5.779      9.320     55.97     27.88
+   1.50     2.598      3.599      5.668      6.187      9.997     50.72     24.70
+   1.60     2.771      3.839      6.046      6.602     10.663     45.98     22.21
+   1.70     2.944      4.079      6.424      7.015     11.333     41.36     19.48
+   1.80     3.118      4.319      6.803      7.431     11.983     37.36     17.18
+   1.90     3.291      4.559      7.181      7.846     12.656     34.03     15.37
+   2.00     3.464      4.799      7.559      8.252     13.322     30.93     13.89
+   2.10     3.637      5.040      7.938      8.674     13.997     28.07     12.44
+   2.20     3.811      5.280      8.317      9.090     14.655     25.55     11.28
+   2.30     3.984      5.520      8.695      9.516     15.335     23.17     10.46
+   2.40     4.157      5.760      9.074      9.930     16.005     20.98      9.44
+   2.50     4.330      6.001      9.453     10.350     16.703     19.07      8.68
+   2.60     4.503      6.241      9.831     10.765     17.383     17.45      7.90
+   2.70     4.677      6.481     10.210     11.184     18.071     16.07      7.32
+   2.80     4.850      6.722     10.589     11.591     18.753     14.72      6.71
+   2.90     5.023      6.962     10.968     11.998     19.424     13.52      6.15
+   3.00     5.196      7.203     11.348     12.419     20.091     12.47      5.69
+   3.10     5.369      7.443     11.727     12.833     20.777     11.53      5.27
+   3.20     5.543      7.684     12.106     13.248     21.449     10.59      4.96
+   3.30     5.716      7.925     12.486     13.678     22.137      9.76      4.49
+   3.40     5.889      8.165     12.866     14.118     22.833      9.10      4.22
+   3.50     6.062      8.406     13.245     14.535     23.498      8.59      3.93
+   3.60     6.235      8.647     13.625     14.955     24.190      8.02      3.50
+   3.70     6.409      8.888     14.005     15.368     24.848      7.58      3.24
+   3.80     6.582      9.128     14.385     15.787     25.539      7.20      3.09
+   3.90     6.755      9.369     14.765     16.205     26.220      6.76      2.94
+   4.00     6.928      9.610     15.146     16.640     26.865      6.26      2.72
+   4.10     7.101      9.852     15.526     17.089     27.534      5.94      2.55
+   4.20     7.275     10.093     15.907     17.533     28.243      5.56      2.41
+   4.30     7.448     10.334     16.287     17.967     28.910      5.13      2.26
+   4.40     7.621     10.575     16.668     18.408     29.579      4.82      2.17
+   4.50     7.794     10.816     17.049     18.822     30.239      4.55      2.07
+   4.60     7.967     11.058     17.430     19.251     30.900      4.26      2.00
+   4.70     8.141     11.299     17.812     19.666     31.588      4.06      1.89
+   4.80     8.314     11.541     18.193     20.118     32.280      3.86      1.76
+   4.90     8.487     11.782     18.575     20.539     32.954      3.58      1.60
+   5.00     8.660     12.024     18.957     20.970     33.636      3.41      1.52
+
+All distances are in millimetres.
+
+Refining uncertainty thresholds...
+
+3. MAXIMUM TOLERABLE MARKER LOCALIZATION ERROR
+
+Best target:
+  Maximum tolerable sigma: 0.720 mm
+  Corresponding RMS MLE: 1.247 mm
+  95th-percentile TRE: 2.966 mm
+  Success percentage: 95.32%
+  First failing sigma: 0.730 mm
+  First failing 95th-percentile TRE: 3.008 mm
+
+Worst target:
+  Maximum tolerable sigma: 0.450 mm
+  Corresponding RMS MLE: 0.779 mm
+  95th-percentile TRE: 2.986 mm
+  Success percentage: 95.10%
+  First failing sigma: 0.460 mm
+  First failing 95th-percentile TRE: 3.053 mm
+
+Combined tolerance for the two evaluated targets:
+  Maximum tolerable sigma: 0.450 mm
+  Corresponding RMS MLE: 0.779 mm
+  Sigma refinement interval: 0.010 mm
+
+The reported tolerance is based on the 95th-percentile TRE criterion.
+
+4. GENERATED RESULTS
+
+Saved: C:\Users\haani\CISC330_MRI-prostate-fla_F26\targeting_error_simulation\results\sigma_sweep.csv
+Saved: C:\Users\haani\CISC330_MRI-prostate-fla_F26\targeting_error_simulation\results\mle_tolerance.csv
+Saved: C:\Users\haani\CISC330_MRI-prostate-fla_F26\targeting_error_simulation\results\tre_vs_sigma.png
+Saved: C:\Users\haani\CISC330_MRI-prostate-fla_F26\targeting_error_simulation\results\mle_tolerance.png
+Saved: C:\Users\haani\CISC330_MRI-prostate-fla_F26\targeting_error_simulation\results\workspace_sensitivity.png
+
+Q7 targeting error simulation completed.
+
+Q7 UNIT TEST RESULTS
+
+python : test_amplification_at_centroid (targeting_error_simulation.t
+est_targeting_error_simulation.TestTargetingErrorSimulation.test_ampl
+ification_at_centroid)
+At line:3 char:1
++ python -m unittest 
+targeting_error_simulation.test_targeting_error_si ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_amplificat...on_at 
+   _centroid):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Verify the analytical amplification at the marker centroid. ... ok
+test_best_worst_amplification (targeting_error_simulation.test_target
+ing_error_simulation.TestTargetingErrorSimulation.test_best_worst_amp
+lification)
+Verify the expected analytical amplification factors. ... ok
+test_best_worst_inside_workspace (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_best_worst_
+inside_workspace)
+Verify both calculated targets lie inside the workspace. ... ok
+test_exact_threshold_is_accepted (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_exact_thres
+hold_is_accepted)
+Verify TRE equal to 3 mm satisfies the Q4 condition. ... ok
+test_extrema_against_workspace_grid (targeting_error_simulation.test_
+targeting_error_simulation.TestTargetingErrorSimulation.test_extrema_
+against_workspace_grid)
+Verify refined extrema bound all sampled grid values. ... ok
+test_gaussian_error_propagation (targeting_error_simulation.test_targ
+eting_error_simulation.TestTargetingErrorSimulation.test_gaussian_err
+or_propagation)
+Compare simulated RMS TRE with analytical predictions. ... ok
+test_gaussian_noise_distribution (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_gaussian_no
+ise_distribution)
+Verify Gaussian noise shape, mean and standard deviation. ... ok
+test_invalid_inputs (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_invalid_inputs)
+Verify invalid simulation parameters are rejected. ... ok
+test_marker_centroid (targeting_error_simulation.test_targeting_error
+_simulation.TestTargetingErrorSimulation.test_marker_centroid)
+Verify the analytical marker centroid. ... ok
+test_marker_principal_axes (targeting_error_simulation.test_targeting
+_error_simulation.TestTargetingErrorSimulation.test_marker_principal_
+axes)
+Verify orthonormal principal axes and positive denominators. ... ok
+test_maximum_tre (targeting_error_simulation.test_targeting_error_sim
+ulation.TestTargetingErrorSimulation.test_maximum_tre)
+Verify the maximum TRE calculated in Q4. ... ok
+test_noise_reproducibility (targeting_error_simulation.test_targeting
+_error_simulation.TestTargetingErrorSimulation.test_noise_reproducibi
+lity)
+Verify identical seeds produce identical Gaussian samples. ... ok
+test_perfect_marker_localization (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_perfect_mar
+ker_localization)
+Verify zero marker uncertainty produces negligible TRE. ... ok
+test_rms_mle_conversion (targeting_error_simulation.test_targeting_er
+ror_simulation.TestTargetingErrorSimulation.test_rms_mle_conversion)
+Verify conversion from per-coordinate sigma to RMS MLE. ... ok
+test_sigma_sweep (targeting_error_simulation.test_targeting_error_sim
+ulation.TestTargetingErrorSimulation.test_sigma_sweep)
+Verify the sweep starts at zero and TRE increases. ... ok
+test_threshold_detection (targeting_error_simulation.test_targeting_e
+rror_simulation.TestTargetingErrorSimulation.test_threshold_detection
+)
+Verify the last passing and first failing sigma values. ... ok
+test_threshold_refinement (targeting_error_simulation.test_targeting_
+error_simulation.TestTargetingErrorSimulation.test_threshold_refineme
+nt)
+Verify refined tolerances satisfy the acceptance criterion. ... ok
+test_tre_statistics (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_tre_statistics)
+Verify statistical calculations using known TRE values. ... ok
+test_workspace_grid (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_workspace_grid)
+Verify the number and validity of workspace grid points. ... ok
+test_workspace_membership (targeting_error_simulation.test_targeting_
+error_simulation.TestTargetingErrorSimulation.test_workspace_membersh
+ip)
+Verify interior, boundary and exterior target positions. ... ok
+
+---------------------------------------------------------------------
+-
+Ran 20 tests in 3.893s
+
+OK
+
+FULL REPOSITORY TEST RESULTS
+
+python : test_expected_tips 
+(forward_kinematics.test_forward.ForwardTests.test_expected_tips) 
+... ok
+At line:3 char:1
++ python -m unittest discover -v 2>&1 | Out-File -FilePath 
+targeting_er ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_expected_t...ed_ti 
+   ps) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_markers_move_with_shaft (forward_kinematics.test_forward.Forward
+Tests.test_markers_move_with_shaft) ... ok
+test_negative_insertion (forward_kinematics.test_forward.ForwardTests
+.test_negative_insertion) ... ok
+test_on_axis 
+(inverse_kinematics.test_inverse.InverseTests.test_on_axis) ... ok
+test_three_kinematic_cases (inverse_kinematics.test_inverse.InverseTe
+sts.test_three_kinematic_cases) ... ok
+test_all_case_localization (marker_localization.test_marker_localizat
+ion.TestMarkerLocalization.test_all_case_localization)
+Check localization against observed regression limits. ... ok
+test_geometry_ambiguity (marker_localization.test_marker_localization
+.TestMarkerLocalization.test_geometry_ambiguity)
+Verify that geometric ambiguity is identified. ... ok
+test_ideal_marker_association (marker_localization.test_marker_locali
+zation.TestMarkerLocalization.test_ideal_marker_association)
+Recover the ideal geometry using exact projections. ... ok
+test_load_mri_data (marker_localization.test_marker_localization.Test
+MarkerLocalization.test_load_mri_data)
+Verify CSV dimensions and normalized intensities. ... ok
+test_orientation_assisted_association (marker_localization.test_marke
+r_localization.TestMarkerLocalization.test_orientation_assisted_assoc
+iation)
+Verify that orientation resolves the X30 Z15 case. ... ok
+test_orientation_error (marker_localization.test_marker_localization.
+TestMarkerLocalization.test_orientation_error)
+Matching orientations should produce zero error. ... ok
+test_overlapping_axis_assignments (marker_localization.test_marker_lo
+calization.TestMarkerLocalization.test_overlapping_axis_assignments)
+Allow multiple markers to share a projection. ... ok
+test_peak_center (marker_localization.test_marker_localization.TestMa
+rkerLocalization.test_peak_center)
+A symmetric peak should retain its centre. ... ok
+test_projection_peak_counts (marker_localization.test_marker_localiza
+tion.TestMarkerLocalization.test_projection_peak_counts)
+Verify detected peak counts for all datasets. ... ok
+test_reference_marker_distances (marker_localization.test_marker_loca
+lization.TestMarkerLocalization.test_reference_marker_distances)
+Verify the known rigid marker geometry. ... ok
+test_smooth_constant_signal (marker_localization.test_marker_localiza
+tion.TestMarkerLocalization.test_smooth_constant_signal)
+Smoothing should preserve a constant signal. ... ok
+test_synthetic_peak_detection (marker_localization.test_marker_locali
+zation.TestMarkerLocalization.test_synthetic_peak_detection)
+Detect two separated synthetic marker peaks. ... ok
+test_above_maximum_tre (maximum_targeting_error.test_maximum_targetin
+g_error.TestMaximumTargetingError.test_above_maximum_tre)
+Verify incomplete coverage above the maximum TRE. ... ok
+test_at_maximum_tre (maximum_targeting_error.test_maximum_targeting_e
+rror.TestMaximumTargetingError.test_at_maximum_tre)
+Verify complete coverage at internal tangency. ... ok
+test_below_maximum_tre (maximum_targeting_error.test_maximum_targetin
+g_error.TestMaximumTargetingError.test_below_maximum_tre)
+Verify coverage below the maximum TRE. ... ok
+test_equal_diameters (maximum_targeting_error.test_maximum_targeting_
+error.TestMaximumTargetingError.test_equal_diameters)
+Verify zero allowable TRE for equal sphere sizes. ... ok
+test_invalid_diameters (maximum_targeting_error.test_maximum_targetin
+g_error.TestMaximumTargetingError.test_invalid_diameters)
+Reject nonpositive and nonfinite diameters. ... ok
+test_invalid_tre (maximum_targeting_error.test_maximum_targeting_erro
+r.TestMaximumTargetingError.test_invalid_tre)
+Reject negative and nonfinite targeting errors. ... ok
+test_larger_lesion (maximum_targeting_error.test_maximum_targeting_er
+ror.TestMaximumTargetingError.test_larger_lesion)
+Reject lesions larger than the ablation zone. ... ok
+test_maximum_tre (maximum_targeting_error.test_maximum_targeting_erro
+r.TestMaximumTargetingError.test_maximum_tre)
+Verify the analytical maximum TRE of 3 mm. ... ok
+test_zero_tre (maximum_targeting_error.test_maximum_targeting_error.T
+estMaximumTargetingError.test_zero_tre)
+Verify coverage when both centres coincide. ... ok
+test_collinear_markers (mri_to_robot_transform.test_registration.Regi
+strationTests.test_collinear_markers) ... ok
+test_three_registration_cases (mri_to_robot_transform.test_registrati
+on.RegistrationTests.test_three_registration_cases) ... ok
+test_calibration_recovers_measurements (needle_calibration.test_calib
+ration.CalibrationTests.test_calibration_recovers_measurements) ... 
+ok
+test_amplification_at_centroid (targeting_error_simulation.test_targe
+ting_error_simulation.TestTargetingErrorSimulation.test_amplification
+_at_centroid)
+Verify the analytical amplification at the marker centroid. ... ok
+test_best_worst_amplification (targeting_error_simulation.test_target
+ing_error_simulation.TestTargetingErrorSimulation.test_best_worst_amp
+lification)
+Verify the expected analytical amplification factors. ... ok
+test_best_worst_inside_workspace (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_best_worst_
+inside_workspace)
+Verify both calculated targets lie inside the workspace. ... ok
+test_exact_threshold_is_accepted (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_exact_thres
+hold_is_accepted)
+Verify TRE equal to 3 mm satisfies the Q4 condition. ... ok
+test_extrema_against_workspace_grid (targeting_error_simulation.test_
+targeting_error_simulation.TestTargetingErrorSimulation.test_extrema_
+against_workspace_grid)
+Verify refined extrema bound all sampled grid values. ... ok
+test_gaussian_error_propagation (targeting_error_simulation.test_targ
+eting_error_simulation.TestTargetingErrorSimulation.test_gaussian_err
+or_propagation)
+Compare simulated RMS TRE with analytical predictions. ... ok
+test_gaussian_noise_distribution (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_gaussian_no
+ise_distribution)
+Verify Gaussian noise shape, mean and standard deviation. ... ok
+test_invalid_inputs (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_invalid_inputs)
+Verify invalid simulation parameters are rejected. ... ok
+test_marker_centroid (targeting_error_simulation.test_targeting_error
+_simulation.TestTargetingErrorSimulation.test_marker_centroid)
+Verify the analytical marker centroid. ... ok
+test_marker_principal_axes (targeting_error_simulation.test_targeting
+_error_simulation.TestTargetingErrorSimulation.test_marker_principal_
+axes)
+Verify orthonormal principal axes and positive denominators. ... ok
+test_maximum_tre (targeting_error_simulation.test_targeting_error_sim
+ulation.TestTargetingErrorSimulation.test_maximum_tre)
+Verify the maximum TRE calculated in Q4. ... ok
+test_noise_reproducibility (targeting_error_simulation.test_targeting
+_error_simulation.TestTargetingErrorSimulation.test_noise_reproducibi
+lity)
+Verify identical seeds produce identical Gaussian samples. ... ok
+test_perfect_marker_localization (targeting_error_simulation.test_tar
+geting_error_simulation.TestTargetingErrorSimulation.test_perfect_mar
+ker_localization)
+Verify zero marker uncertainty produces negligible TRE. ... ok
+test_rms_mle_conversion (targeting_error_simulation.test_targeting_er
+ror_simulation.TestTargetingErrorSimulation.test_rms_mle_conversion)
+Verify conversion from per-coordinate sigma to RMS MLE. ... ok
+test_sigma_sweep (targeting_error_simulation.test_targeting_error_sim
+ulation.TestTargetingErrorSimulation.test_sigma_sweep)
+Verify the sweep starts at zero and TRE increases. ... ok
+test_threshold_detection (targeting_error_simulation.test_targeting_e
+rror_simulation.TestTargetingErrorSimulation.test_threshold_detection
+)
+Verify the last passing and first failing sigma values. ... ok
+test_threshold_refinement (targeting_error_simulation.test_targeting_
+error_simulation.TestTargetingErrorSimulation.test_threshold_refineme
+nt)
+Verify refined tolerances satisfy the acceptance criterion. ... ok
+test_tre_statistics (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_tre_statistics)
+Verify statistical calculations using known TRE values. ... ok
+test_workspace_grid (targeting_error_simulation.test_targeting_error_
+simulation.TestTargetingErrorSimulation.test_workspace_grid)
+Verify the number and validity of workspace grid points. ... ok
+test_workspace_membership (targeting_error_simulation.test_targeting_
+error_simulation.TestTargetingErrorSimulation.test_workspace_membersh
+ip)
+Verify interior, boundary and exterior target positions. ... ok
+test_analytical_joint_limits 
+(workspace.test_workspace.TestWorkspace.test_analytical_joint_limits)
+Verify the analytical results from the README. ... ok
+test_insertion_extrema 
+(workspace.test_workspace.TestWorkspace.test_insertion_extrema)
+Verify minimum and maximum needle insertion. ... ok
+test_outside_joint_limits 
+(workspace.test_workspace.TestWorkspace.test_outside_joint_limits)
+Verify that settings outside each joint limit fail. ... ok
+test_outside_prostate 
+(workspace.test_workspace.TestWorkspace.test_outside_prostate)
+Verify that an external target is rejected. ... ok
+test_prostate_center 
+(workspace.test_workspace.TestWorkspace.test_prostate_center)
+Verify that the prostate center is reachable. ... ok
+test_random_workspace_coverage (workspace.test_workspace.TestWorkspac
+e.test_random_workspace_coverage)
+Validate coverage of 10,000 sampled prostate targets. ... ok
+test_rotation_extrema 
+(workspace.test_workspace.TestWorkspace.test_rotation_extrema)
+Verify the tangent points for axial rotation. ... ok
+test_translation_extrema 
+(workspace.test_workspace.TestWorkspace.test_translation_extrema)
+Verify minimum and maximum translation. ... ok
+
+---------------------------------------------------------------------
+-
+Ran 57 tests in 4.377s
+
+OK
