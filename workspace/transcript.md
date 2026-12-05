@@ -3,7 +3,6 @@
 
 [Q2 explanation and results](README.md) | [Q4 transcript](../maximum_targeting_error/transcript.md) | [Q6 transcript](../marker_localization/transcript.md) | [Q7 transcript](../targeting_error_simulation/transcript.md) | [Q8 transcript](../targeting_workflow/transcript.md)
 
-*Condensed reconstruction of the student and chatbot development discussions.*
 
 ## 1. Establishing the prostate workspace geometry
 
