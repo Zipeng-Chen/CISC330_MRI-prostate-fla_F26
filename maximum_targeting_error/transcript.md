@@ -3,7 +3,6 @@
 
 [Q4 explanation and results](README.md) | [Q2 transcript](../workspace/transcript.md) | [Q6 transcript](../marker_localization/transcript.md) | [Q7 transcript](../targeting_error_simulation/transcript.md) | [Q8 transcript](../targeting_workflow/transcript.md)
 
-*Condensed reconstruction of the student and chatbot development discussions.*
 
 ## 1. Deriving the maximum allowable targeting error
 
