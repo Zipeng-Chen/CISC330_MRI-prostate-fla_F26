@@ -28,7 +28,7 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 # 1. Workspace target locations
 
 def print_target_locations(locations):
-    """Report the calculated best and worst target locations."""
+    """Reports calculated best/worst target locations."""
 
     print("\n1. WORKSPACE TARGET LOCATIONS")
 
@@ -106,7 +106,7 @@ def print_sweep_results(results):
 # 3. Maximum tolerable marker localization uncertainty
 
 def print_tolerance(name, tolerance):
-    """Report the refined uncertainty threshold for one target."""
+    """Reports refined uncertainty threshold for 1 target."""
 
     print(f"\n{name}:")
 
@@ -142,7 +142,7 @@ def print_tolerance(name, tolerance):
 
 
 def print_tolerance_summary(best_tolerance, worst_tolerance):
-    """Report the individual and combined uncertainty limits."""
+    """Reports individual and combined uncertainty limits."""
 
     print("\n3. MAXIMUM TOLERABLE MARKER LOCALIZATION ERROR")
 
@@ -184,7 +184,7 @@ def print_tolerance_summary(best_tolerance, worst_tolerance):
 # 4. Export numerical results
 
 def save_sweep_csv(results):
-    """Save the Gaussian error sweep results to CSV."""
+    """Saves Gaussian error sweep results to CSV."""
 
     output_path = RESULTS_DIR / "sigma_sweep.csv"
 
@@ -238,7 +238,7 @@ def save_sweep_csv(results):
 
 
 def save_tolerance_csv(best_tolerance, worst_tolerance):
-    """Save the refined uncertainty thresholds to CSV."""
+    """Saves refined uncertainty thresholds to CSV."""
 
     output_path = RESULTS_DIR / "mle_tolerance.csv"
 
@@ -395,7 +395,7 @@ def plot_tolerance_region(
     best_tolerance,
     worst_tolerance
 ):
-    """Show the TRE threshold crossings at an enlarged scale."""
+    """Shows TRE threshold crossings at enlarged scale."""
 
     sigma = np.array([
         result["sigma_mm"]
@@ -513,7 +513,7 @@ def plot_tolerance_region(
     print("Saved:", output_path)
 
 
-# 7. Spatial TRE sensitivity visualization
+# 7. Spatial TRE sensitivity visualizations
 
 def plot_workspace_sensitivity(locations):
     """Visualize analytical TRE amplification in the Y-Z plane."""
@@ -646,10 +646,10 @@ def plot_workspace_sensitivity(locations):
     print("Saved:", output_path)
 
 
-# 8. Main experiment
+# 8. Main experiments
 
 def main():
-    """Execute the complete Q7 targeting error experiment."""
+    """Executes complete Q7 targeting error experiment."""
 
     RESULTS_DIR.mkdir(
         parents=True,
