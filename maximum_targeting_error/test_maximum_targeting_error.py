@@ -10,39 +10,39 @@ from maximum_targeting_error.maximum_targeting_error import (
 class TestMaximumTargetingError(unittest.TestCase):
 
     def test_maximum_tre(self):
-        """Verify the analytical maximum TRE of 3 mm."""
+        """Verifies analytical maximum TRE of 3 mm."""
         self.assertAlmostEqual(maximum_tre(), 3.0, places=9)
 
     def test_zero_tre(self):
-        """Verify coverage when both centres coincide."""
+        """Verifies coverage when both centres coincide."""
         self.assertTrue(is_fully_covered(0.0))
 
     def test_below_maximum_tre(self):
-        """Verify coverage below the maximum TRE."""
+        """Verifies coverage below the maximum TRE."""
         self.assertTrue(is_fully_covered(2.999))
 
     def test_at_maximum_tre(self):
-        """Verify complete coverage at internal tangency."""
+        """Verifies complete coverage at internal tangency."""
         self.assertTrue(is_fully_covered(3.0))
 
     def test_above_maximum_tre(self):
-        """Verify incomplete coverage above the maximum TRE."""
+        """Verifies incomplete coverage above the maximum TRE."""
         self.assertFalse(is_fully_covered(3.001))
 
     def test_equal_diameters(self):
-        """Verify zero allowable TRE for equal sphere sizes."""
+        """Verifies zero allowable TRE for equal sphere sizes."""
         self.assertEqual(maximum_tre(6.0, 6.0), 0.0)
 
         self.assertTrue(is_fully_covered(0.0, 6.0, 6.0))
         self.assertFalse(is_fully_covered(0.001, 6.0, 6.0))
 
     def test_larger_lesion(self):
-        """Reject lesions larger than the ablation zone."""
+        """Rejects lesions larger than ablation zone."""
         with self.assertRaises(ValueError):
             maximum_tre(6.0, 12.0)
 
     def test_invalid_diameters(self):
-        """Reject nonpositive and nonfinite diameters."""
+        """Rejects nonpositive, nonfinite diameters."""
         invalid_cases = [
             (0.0, 6.0),
             (12.0, 0.0),
@@ -58,7 +58,7 @@ class TestMaximumTargetingError(unittest.TestCase):
                     maximum_tre(ablation, lesion)
 
     def test_invalid_tre(self):
-        """Reject negative and nonfinite targeting errors."""
+        """Rejects negative, nonfinite targeting errors."""
         for tre in [-1.0, float("nan"), float("inf")]:
             with self.subTest(tre=tre):
                 with self.assertRaises(ValueError):
