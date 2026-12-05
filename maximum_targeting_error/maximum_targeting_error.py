@@ -10,7 +10,7 @@ def maximum_tre(
     ablation_diameter=ABLATION_DIAMETER_MM,
     lesion_diameter=LESION_DIAMETER_MM
 ):
-    """Calculate the maximum TRE for complete lesion coverage."""
+    """Calculates maximum TRE for complete lesion coverage."""
 
     if not all(math.isfinite(value) for value in (
         ablation_diameter, lesion_diameter
@@ -36,7 +36,7 @@ def is_fully_covered(
     ablation_diameter=ABLATION_DIAMETER_MM,
     lesion_diameter=LESION_DIAMETER_MM
 ):
-    """Determine whether the lesion is completely covered."""
+    """Determines whether lesion covered."""
 
     if not math.isfinite(tre_mm) or tre_mm < 0:
         raise ValueError("TRE must be finite and nonnegative")
