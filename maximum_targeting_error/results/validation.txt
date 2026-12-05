@@ -1,0 +1,23 @@
+﻿Q4 - Maximum Targeting Error Validation
+=============================================
+
+Geometry
+Ablation diameter: 12.0 mm
+Ablation radius: 6.0 mm
+Lesion diameter: 6.0 mm
+Lesion radius: 3.0 mm
+
+Maximum allowable targeting error
+Maximum TRE: 3.000 mm
+
+Lesion coverage validation
+TRE: 0.0 mm | Complete coverage: Yes | PASS
+TRE: 1.0 mm | Complete coverage: Yes | PASS
+TRE: 2.0 mm | Complete coverage: Yes | PASS
+TRE: 2.9 mm | Complete coverage: Yes | PASS
+TRE: 3.0 mm | Complete coverage: Yes | PASS
+TRE: 3.1 mm | Complete coverage: No | PASS
+TRE: 4.0 mm | Complete coverage: No | PASS
+TRE: 6.0 mm | Complete coverage: No | PASS
+
+Validation: PASS
