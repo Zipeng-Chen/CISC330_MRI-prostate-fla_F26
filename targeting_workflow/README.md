@@ -211,19 +211,32 @@ Their positions change as the shaft undergoes longitudinal translation and axial
 The axial rotation matrix is:
 
 $$
-R_z(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}
+R_z(\theta)=\left[\begin{array}{ccc}
+\cos\theta & -\sin\theta & 0 \\
+\sin\theta & \cos\theta & 0 \\
+0 & 0 & 1
+\end{array}\right]
 $$
 
 The homogeneous shaft transformation is:
 
 $$
-H(t,\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0&0\\\sin\theta&\cos\theta&0&0\\0&0&1&t\\0&0&0&1\end{bmatrix}
+H(t,\theta)=\left[\begin{array}{cccc}
+\cos\theta & -\sin\theta & 0 & 0 \\
+\sin\theta & \cos\theta & 0 & 0 \\
+0 & 0 & 1 & t \\
+0 & 0 & 0 & 1
+\end{array}\right]
 $$
 
 The predicted marker position in the fixed MRI frame is:
 
 $$
-M_i^{\mathrm{predicted}}=R_z(\theta)M_i^{\mathrm{reference}}+\begin{bmatrix}0\\0\\t\end{bmatrix}
+M_i^{\mathrm{predicted}}=R_z(\theta)M_i^{\mathrm{reference}}+\left[\begin{array}{c}
+0 \\
+0 \\
+t
+\end{array}\right]
 $$
 
 Since the reference markers have zero X-coordinates, their transformed coordinates simplify to:
@@ -342,7 +355,12 @@ $$
 Expanding the inverse transformation gives:
 
 $$
-H(t,\theta)^{-1}=\begin{bmatrix}\cos\theta&\sin\theta&0&0\\-\sin\theta&\cos\theta&0&0\\0&0&1&-t\\0&0&0&1\end{bmatrix}
+H(t,\theta)^{-1}=\left[\begin{array}{cccc}
+\cos\theta & \sin\theta & 0 & 0 \\
+-\sin\theta & \cos\theta & 0 & 0 \\
+0 & 0 & 1 & -t \\
+0 & 0 & 0 & 1
+\end{array}\right]
 $$
 
 The Q1 registration algorithm is applied to the predicted MRI marker positions to recover this transformation independently.
