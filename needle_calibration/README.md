@@ -13,7 +13,7 @@ The spin term is perpendicular to the central line and has magnitude $0.001d^2$ 
 **Estimate from observed markers.** Use the measured M1–M3 to register each individual scan into $E$. Apply that scan's transform to its measured M4 to obtain $q_i$. The estimator receives just the marker coordinates and encoder depths. It does not receive the simulated angle, spin phase, or bending coefficient.
 
 1. Stack $q_i^T$ as rows of $Q$. Since each lateral offset is perpendicular to the unit axis, $q_i^Tu=d_i$. Fit $Qu\simeq d$ by least squares and normalize the recovered direction. Sampling different depths and spin phases supplies independent directions.
-2. With the resulting unit vector $\hat u$, estimate the angle to the $+z$ shaft axis as $\hat\alpha=\operatorname{atan2}(\sqrt{\hat u_x^2+\hat u_y^2},\hat u_z)$. Measure each lateral deflection as the perpendicular distance $\delta_i=\|q_i-(q_i^T\hat u)\hat u\|$.
+2. With the resulting unit vector $\hat u$, estimate the angle to the $+z$ shaft axis as $\hat\alpha=\mathrm{atan2}(\sqrt{\hat u_x^2+\hat u_y^2},\hat u_z)$. Measure each lateral deflection as the perpendicular distance $\delta_i=\|q_i-(q_i^T\hat u)\hat u\|$.
 3. Compare these measured distances to the prescribed law. Fitting $\delta_i=k d_i^2$ through zero gives $\hat k=\sum_i d_i^2\delta_i/\sum_i d_i^4$. The origin constraint represents zero bending at zero insertion.
 
 | Insertion (mm) | Ground-truth deflection (mm) | Estimated deflection (mm) |
