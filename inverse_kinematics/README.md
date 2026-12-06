@@ -5,8 +5,7 @@ Kinematic targets and outputs use the **fixed home frame** $H$. The joint variab
 **Inverse.** Measure the target's radius from the shaft axis as $r=\sqrt{x^2+y^2}$. The length of the transverse projection is $d\sin\alpha=r$. The azimuth starts at $-y$ and turns toward $+x$. Thus
 
 $$
-d=r/\sin\alpha,\qquad \theta=\operatorname{atan2}(x,-y),\qquad
-t=z-d\cos\alpha=z-r \quad(\alpha=45^\circ).
+d=r/\sin\alpha,\qquad \theta=\mathrm{atan2}(x,-y),\qquad t=z-d\cos\alpha=z-r \quad(\alpha=45^\circ).
 $$
 
 On the shaft axis, $d=0$ and any shaft angle produces the same tip. The implementation returns $\theta=0$ and $t=z$. This geometric inverse assumes unrestricted shaft translation and rotation. Member B can apply the workspace limits to the returned joint settings.
