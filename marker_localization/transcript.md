@@ -79,11 +79,10 @@ Z projection: 2 distinct marker positions.
 Forcing three distinct peaks on every axis could incorrectly
 identify noise as additional markers.
 
-The implementation instead enumerates possible coordinate
-assignments while allowing detected peaks to be reused.
+The implementation instead enumerates possible coordinates while allowing detected peaks to be reused.
 
 Every detected peak must be represented in the candidate
-assignment, but multiple markers may share that peak.
+configuration, but multiple markers may share that peak.
 
 The observed peak counts were:
 
@@ -94,12 +93,9 @@ The observed peak counts were:
 | Rx30 Ry30 | 3 | 2 | 3 |
 | Rx30 Rz15 | 2 | 2 | 3 |
 
-This approach accommodates overlapping projections without
-artificially introducing additional marker coordinates.
-
-However, assigning a shared peak to multiple markers can introduce
-error when their actual projected coordinates are close but
-not identical.
+This accommodates overlapping projections without
+artificially introducing additional marker coordinates. However, assigning a shared peak to multiple markers can introduce
+error when their actual projected coordinates are close but not identical.
 
 ## 3. Resolving geometric ambiguity
 
