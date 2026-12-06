@@ -59,7 +59,7 @@ def is_inside_prostate(target, tolerance=1e-9):
 
 
 def within_joint_limits(settings, tolerance=1e-9):
-    """Check whether joint settings satisfy workspace limits."""
+    """Checks whether joint settings satisfy workspace limits."""
     settings = np.asarray(settings, dtype=float)
 
     if settings.shape != (3,) or not np.isfinite(settings).all():
