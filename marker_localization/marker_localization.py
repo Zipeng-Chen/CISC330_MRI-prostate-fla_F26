@@ -129,7 +129,7 @@ def detect_peaks(
         ):
             candidates.append(i)
 
-    # Examine stronger peaks first.
+    # Examines stronger peaks 1st.
     candidates.sort(
         key=lambda i: smoothed[i],
         reverse=True
@@ -197,7 +197,7 @@ def axis_assignments(peaks):
 
     for assignment in product(peaks, repeat=NUM_MARKERS):
 
-        # Require every detected peak to be represented.
+        # Requires every detected peak to be represented.
         if len(set(assignment)) == len(peaks):
             assignments.append(assignment)
 
