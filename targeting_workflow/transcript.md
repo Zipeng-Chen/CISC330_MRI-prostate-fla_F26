@@ -243,21 +243,3 @@ Similarly, the Q8 visualizations use ideal straight-needle
 kinematics. A physical experiment would need to consider
 needle calibration, deflection, mechanical positioning errors,
 and MRI localization uncertainty.
-
-The implemented workflow produced the following validation
-results:
-
-| Validation metric | Result |
-| --- | ---: |
-| Configurations evaluated | 4 |
-| Configurations passed | 4 |
-| Workflow validation checks passed | 26/26 |
-| Q8 unit tests passed | 20/20 |
-| Complete repository tests passed | 77/77 |
-
-The 3D visualizations and numerical results demonstrate
-consistency of the simulated targeting workflow.
-
-The MRI verification procedure remains a proposed experimental
-methodology. No physical MRI acquisition or needle insertion
-experiment was performed as part of this software validation.
