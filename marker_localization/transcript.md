@@ -184,36 +184,10 @@ target after registration.
 The relationship between these errors depends on the marker
 geometry, target location, and registration transformation.
 
-The observed localization results were:
-
-| Dataset | Mean MLE (mm) | RMS MLE (mm) | Maximum MLE (mm) |
-| --- | ---: | ---: | ---: |
-| Ideal home | 1.694 | 1.697 | 1.759 |
-| Rx30 | 2.558 | 2.743 | 3.930 |
-| Rx30 Ry30 | 2.501 | 2.632 | 3.605 |
-| Rx30 Rz15 | 2.541 | 2.783 | 4.115 |
-
-The rotated configurations exhibit larger localization errors,
+Rotated configurations exhibit larger localization errors,
 particularly for M3, where overlapping projections affect
 coordinate estimation.
 
 An individual marker error exceeding 3 mm does not directly
 establish that the corresponding target registration error
 exceeds 3 mm.
-
-Q7 investigates this relationship through Gaussian error
-propagation and Monte Carlo simulation.
-
-However, the localization errors observed in Q6 should not
-automatically be treated as independent, zero-mean Gaussian
-noise. Projection overlap and systematic localization bias
-may violate those assumptions.
-
-All 12 Q6 unit tests passed, including tests for peak detection,
-overlapping coordinate assignments, geometric ambiguity,
-orientation-assisted association, and dataset localization.
-
-Passing these tests verifies the implemented methodology
-against its expected behaviour. It does not establish that
-the achieved localization accuracy is sufficient for a
-physical treatment procedure.
