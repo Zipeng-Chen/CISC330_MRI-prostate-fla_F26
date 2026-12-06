@@ -12,7 +12,7 @@ The following measurement conditions are specified:
 
 - Marker diameter: 5 mm
 - Markers: Gadolinium-filled caplets
-- MRI field of view: 250 x 250 x 250 mm
+- MRI field of view: 250 x 250 x 250 mm<sup>3</sup>
 - Spatial sampling: 1 mm isotropic
 - Samples per projection: 250
 - Normalized signal intensity: 0 to 1
