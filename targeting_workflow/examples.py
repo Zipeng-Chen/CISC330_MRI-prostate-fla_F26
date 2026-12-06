@@ -264,7 +264,7 @@ def plot_prostate(ax):
     )
 
 
-# 7. Plot the cylindrical robot shaft
+# 7. Plot cylindrical robot shaft
 
 def plot_shaft(ax, configuration):
 
@@ -376,7 +376,7 @@ def plot_markers(ax, configuration):
             color="black",
         )
 
-    # Display the rigid marker triangle.
+    # Displays rigid marker triangle.
 
     triangle = np.vstack([
         markers,
@@ -431,7 +431,7 @@ def plot_targets(ax, configuration):
         )
 
 
-# 10. Plot the ideal needle trajectory
+# 10. Plots ideal needle trajectory
 
 def plot_needle(ax, configuration):
 
@@ -444,13 +444,11 @@ def plot_needle(ax, configuration):
 
     tip = configuration["needle_tip"]
 
-    # The insertion distance is measured from the
-    # guide origin, which lies on the shaft axis.
-    #
-    # At a 45-degree needle angle, the needle reaches
-    # the cylindrical shaft surface after travelling
+    # insertion distance is from
+    # guide origin (lies on the shaft axis.)
+    # At a 45-degree needle angle, needle reaches cylindrical shaft surface after travelling
+    
     # SHAFT_RADIUS * sqrt(2) millimetres.
-
     exit_depth = SHAFT_RADIUS * np.sqrt(2.0)
 
     insertion = configuration["insertion_mm"]
