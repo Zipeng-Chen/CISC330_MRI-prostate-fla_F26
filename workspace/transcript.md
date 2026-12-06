@@ -181,31 +181,3 @@ limits, reconstruct the needle tip, and evaluate:
 ```text
 error = norm(predicted_tip - original_target).
 ```
-
-The implemented validation produced the following results:
-
-| Validation metric | Result |
-| --- | ---: |
-| Sampled targets | 10,000 |
-| Reachable targets | 10,000 |
-| Observed coverage | 100% |
-| Maximum numerical error (mm) | 2.131628e-14 |
-| Mean numerical error (mm) | 3.869125e-15 |
-
-All eight workspace unit tests also passed.
-
-The numerical results support the analytical derivation and verify
-consistency between the inverse and forward kinematics implementations.
-
-However, finite random sampling alone cannot prove complete coverage
-of a continuous workspace. The analytical derivation establishes the
-joint extrema, while numerical testing verifies the implementation.
-
-These results also do not establish collision-free motion or physical
-robot positioning accuracy.
-
-The calculations are implemented in [workspace.py](workspace.py),
-with numerical validation in [examples.py](examples.py) and unit
-tests in [test_workspace.py](test_workspace.py).
-
-Further details are available in the [Q2 README](README.md).
