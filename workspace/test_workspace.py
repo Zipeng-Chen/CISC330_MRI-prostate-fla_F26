@@ -125,7 +125,7 @@ class TestWorkspace(unittest.TestCase):
         )
 
     def test_outside_prostate(self):
-        """Verifies that external target is rejected."""
+        """Verifies external target is rejected."""
         target = PROSTATE_CENTER + np.array([
             PROSTATE_RADIUS + 1.0, 0.0, 0.0
         ])
@@ -133,7 +133,7 @@ class TestWorkspace(unittest.TestCase):
         self.assertFalse(is_inside_prostate(target))
 
     def test_outside_joint_limits(self):
-        """Verifies that settings outside each joint limit fail."""
+        """Verifies settings outside each joint limit fail."""
         limits = joint_limits()
         center_settings = np.array(inverse(PROSTATE_CENTER))
 
