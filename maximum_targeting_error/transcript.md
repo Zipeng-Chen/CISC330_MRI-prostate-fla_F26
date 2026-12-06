@@ -97,11 +97,3 @@ error threshold.
 The 3 mm threshold also assumes spherical lesion and ablation
 geometry. It does not account for tissue deformation, irregular
 lesion boundaries, or additional clinical treatment margins.
-
-The analytical calculation is implemented in
-[maximum_targeting_error.py](maximum_targeting_error.py), with
-boundary and input validation tests in
-[test_maximum_targeting_error.py](test_maximum_targeting_error.py).
-
-All nine unit tests and eight numerical validation cases passed.
-Further details are available in the [Q4 README](README.md).
